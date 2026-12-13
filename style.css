@@ -8,3 +8,15 @@
 @media(max-width:850px){.filter-row{grid-template-columns:1fr 1fr}.filter-row>.primary{grid-column:1/-1}.reading-panel{position:static}}
 @media(max-width:520px){.challenge-panel{padding:14px}.challenge-title{align-items:start}.challenge-title h3{font-size:19px}.filter-row{grid-template-columns:1fr}.question-meta .muted{margin-left:0}.format-chips .tag{font-size:12px}.question-title{font-size:19px}.option{padding:11px}.result-scores .stat{min-width:100px}}
 .word-field{display:flex;align-items:center;flex-wrap:wrap;gap:9px;background:#f8f7f0;border:1px solid #dedfd2;padding:16px;border-radius:12px;margin:15px 0 8px;line-height:2}.word-tile{font:600 16px/1.5 'Be Vietnam Pro',Arial,sans-serif;text-align:left;padding:10px 14px;border:1px solid #cbd5c6;border-radius:9px;background:white;color:var(--ink);min-height:43px}.word-tile:hover:not(:disabled){border-color:#64866a;background:#edf5ec}.word-tile.selected{background:#dbead8;border-color:#64866a}.word-tile.right{background:#ddeddf;border-color:#4e9367}.word-tile.wrong{background:#fcebe7;border-color:#ca7167}.word-tile span{color:var(--green);margin-left:3px}.word-tile.wrong span{color:#a34f42}
+
+/* Bộ lọc kiến thức – bản rà soát lớp 8 */
+@media (min-width: 901px){
+  .filter-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) auto}
+}
+@media (min-width: 601px) and (max-width: 900px){
+  .filter-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .filter-row>.primary{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .filter-row{grid-template-columns:1fr}
+}

@@ -13,7 +13,7 @@ const stats=()=>({done:all.filter(completed).length,correct:all.filter(x=>comple
 function save(){try{localStorage.setItem('van-uyen-progress-v1',JSON.stringify(progress))}catch{}updateCount()}
 function updateCount(){document.getElementById('wrongCount').textContent=stats().wrong}
 function scrollTopPage(){window.scrollTo({top:0,behavior:'instant'})}
-function home(){game=null;renderHome();scrollTopPage()}
+function home(){examCleanup();game=null;renderHome();scrollTopPage()}
 function pickGrade(n){state.grade=n;state.filter='Tất cả';state.skill='Tất cả';state.level='Tất cả';state.format='Tất cả';renderHome()}
 function pickFilter(f){state.filter=f;renderHome()}
 function pickSkill(f){state.skill=f;renderHome()}
@@ -25,6 +25,7 @@ function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Ma
 function renderHome(){updateCount();let s=stats(), pool=getPool(),list=bank.filter(b=>pool.some(x=>x.b===b));app.innerHTML=`
 <section class="hero"><div class="hero-content"><div class="eyebrow">Văn Du Ký · Hành trình học tập</div><h1>Vườn chữ,<br>muôn điều hay.</h1><p>Đọc văn bản, khám phá ngôn từ và luyện kĩ năng đọc hiểu qua những thử thách Ngữ văn.</p><button class="primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">Bắt đầu khám phá</button></div></section>
 <div class="stats"><div class="stat"><strong>${bank.length}</strong><span class="muted">Văn bản học tập</span></div><div class="stat"><strong>${all.length}</strong><span class="muted">Câu hỏi có lời giải</span></div><div class="stat"><strong>${s.done}/${all.length}</strong><span class="muted">Tiến độ của em</span></div></div>
+${examTeaser()}
 <section id="library"><div class="section-title"><h2>Chọn hành trình</h2></div>
 <div class="grades" aria-label="Chọn lớp">${[6,7,8,9,10,11,12].map(n=>`<button class="chip ${state.grade===n?'active':''}" aria-pressed="${state.grade===n}" onclick="pickGrade(${n})">Lớp ${n}</button>`).join('')}</div>
 <div class="filters" aria-label="Thể loại">${['Tất cả','Truyện cười','Thơ trào phúng'].map(f=>`<button class="chip ${state.filter===f?'active':''}" aria-pressed="${state.filter===f}" onclick="pickFilter('${f}')">${f}</button>`).join('')}</div>
@@ -34,12 +35,12 @@ function renderHome(){updateCount();let s=stats(), pool=getPool(),list=bank.filt
 ${list.length?`<div class="grid">${list.map(b=>{let current=pool.filter(x=>x.b===b),done=current.filter(completed).length;return `<article class="lesson"><div class="lesson-top"><span class="symbol">${b.icon}</span><span class="han">${b.genre==='Truyện cười'?'笑':'詩'}</span></div><div class="lesson-body"><div><span class="tag">${b.genre}</span><span class="muted">${b.supplementary?'Mở rộng':'Ôn HK I'}</span></div><h3>${esc(b.title)}</h3><span class="muted">${esc(b.theme)} · ${current.length} câu hỏi</span><div class="progress"><span style="width:${done/current.length*100}%"></span></div><span class="muted" style="margin-bottom:14px">${done} / ${current.length} đã luyện</span><button class="primary" onclick="start('${b.id}')">${done?'Luyện lại':'Vào thử thách'}</button></div></article>`}).join('')}</div>`:`<div class="soon"><h3>${bank.some(b=>b.grade===state.grade)?'Chưa có câu hỏi theo bộ lọc này':'Sẽ sớm ra mắt'}</h3><p>${bank.some(b=>b.grade===state.grade)?'Hãy chọn mức độ hoặc hình thức khác.':'Học liệu lớp '+state.grade+' đang được xây dựng và kiểm chứng.'}</p></div>`}</section>
 <div class="section-title"><h2>Luyện theo kĩ năng</h2></div><div class="tools">${types.map(t=>`<button class="tool" onclick="startType('${t}')"><strong>${t}</strong><span class="muted">${pool.filter(x=>x.q.type===t).length} câu hỏi phù hợp</span></button>`).join('')}<button class="tool" onclick="review()"><strong>Ôn lỗi sai</strong><span class="muted">${s.wrong} câu cần luyện lại</span></button></div>
 <div class="section-title"><h2>Góc học liệu</h2></div><div class="tools">${[['Văn Các','Thư viện văn bản'],['Từ Uyển','Tra cứu từ ngữ'],['Văn Bút','Rèn luyện kĩ năng viết']].map(([n,d])=>`<button class="tool" onclick="soon('${n}')"><strong>${n}</strong><span class="muted">${d} · Sẽ sớm ra mắt</span></button>`).join('')}</div>`}
-function soon(name){game=null;app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button><div class="soon"><div class="eyebrow">Văn Uyển</div><h2>${esc(name)}</h2><p>Chuyên mục sẽ sớm ra mắt khi học liệu được hoàn thiện.</p><button class="primary" onclick="home()">Về Văn Du Ký</button></div>`;scrollTopPage()}
+function soon(name){examCleanup();game=null;app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button><div class="soon"><div class="eyebrow">Văn Uyển</div><h2>${esc(name)}</h2><p>Chuyên mục sẽ sớm ra mắt khi học liệu được hoàn thiện.</p><button class="primary" onclick="home()">Về Văn Du Ký</button></div>`;scrollTopPage()}
 function start(id){const b=bank.find(b=>b.id===id);begin(getPool().filter(x=>x.b===b),b.title)}
 function startType(t){begin(getPool().filter(x=>x.q.type===t),t)}
 function startMixed(){const pool=getPool();let mixed=shuffle(pool);if(pool.length>12){const kinds=Object.keys(FORMATS),selected=[];for(const k of kinds){const x=mixed.find(x=>x.q.kind===k);if(x)selected.push(x)}mixed=shuffle([...selected,...mixed.filter(x=>!selected.includes(x)).slice(0,12-selected.length)])}begin(mixed.slice(0,12),'Thử thách tổng hợp')}
 function review(){begin(all.filter(x=>completed(x)&&!correct(x.q,progress[x.key])),'Ôn lỗi sai')}
-function begin(items,title){
+function begin(items,title){examCleanup();
  if(!items.length){app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button><div class="panel empty"><h2>${esc(title)}</h2><p>Chưa có câu hỏi cần luyện trong mục này.</p><button class="primary" onclick="home()">Chọn hành trình</button></div>`;scrollTopPage();return}
  game={items,title,index:0,answers:{},drafts:{},revealed:{},orders:{}};
  for(const x of items){game.orders[x.key]=shuffle(x.q.options.map((_,i)=>i));if(x.q.kind==='order'&&correct(x.q,game.orders[x.key]))game.orders[x.key].reverse()}

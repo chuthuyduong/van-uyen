@@ -1,4 +1,4 @@
-# Văn Uyển · Văn Du Ký — bản tích lũy 07
+# Văn Uyển · Văn Du Ký — bản tích lũy 08
 Ngày 14/12/2026. Bản làm việc, chưa triển khai GitHub Pages.
 
 ## Mở website
@@ -26,3 +26,12 @@ Giải nén toàn bộ thư mục van-uyen-main. Mở index.html trong trình du
 - Kiểm thử logic bằng Node VM với DOM giả lập: 301 câu, mọi hình thức, đáp án, lời giải, tự luận, kết quả, ôn lỗi sai, lưu tiến độ, điều hướng chuyên đề lớp 7, 9 đề thi (cấu trúc điểm và quy trình nộp/tự chấm đề mới), 18 đề viết (kiểm tra dữ liệu và mở các phân khu), lọc URL. So sánh dữ liệu bản 06 và 07: bảo toàn lớp 8–9, ngoại trừ bổ sung tham chiếu từ điển; giữ 40 khóa/đáp án lớp 7 cũ.
 - Đã thử khởi chạy Chromium thật qua Playwright nhưng thiếu /usr/lib/chromium/chromium. Chưa kiểm thử trực quan trên máy tính hoặc điện thoại. Cần kiểm tra thao tác chạm, tràn khung, liên kết công khai, lưu tiến độ trên trình duyệt thật và các đề thi theo thời gian trước khi triển khai.
 - Không coi lần rà soát này là đã kiểm chứng hoàn toàn mọi câu, mọi mục từ hoặc tất cả ấn bản. Ưu tiên tiếp theo: từ điển toàn ngân hàng, rà soát chuyên sâu lớp 8–9, bổ sung tác phẩm Việt Nam có nguồn ấn bản rõ ràng.
+
+
+## Đợt 08 — rà soát chuyên môn lớp 7, 8, 9
+- Nền: bản 07. Giữ 301 mã câu hỏi, chỉ số đáp án, 33 ngữ liệu, 18 đề luyện viết và 9 đề đọc hiểu/thi thử.
+- review-789.js: chỉnh 33 câu hỏi/lời giải, ngữ liệu lớp 7 có lỗi liên kết, một đáp án mẫu đề thi và một đề viết văn học. Làm rõ phó từ, số từ, ngôi kể; phân biệt thủ pháp gây cười với tác dụng, hàm ý với suy luận; phân biệt chủ đề, cảm hứng chủ đạo và mạch cảm xúc. Sửa các mẫu đoạn chưa đúng số câu yêu cầu, phương án nhiễu và lời giải chưa nhất quán.
+- Khóc Dương Khuê: chú thích bản 32 dòng theo nguồn Thi Viện, phân biệt với bản 38 dòng được công bố ở nguồn khác. Không gọi bản 32 dòng là toàn văn duy nhất.
+- Văn Bút: ẩn tên học sinh trong văn bản học liệu, giữ dẫn chứng và đường dẫn báo công khai; diễn đạt số liệu khảo sát AI đúng đối tượng sinh viên đại học. Không suy diễn thành quan hệ nhân quả.
+- Kiểm thử cú pháp tất cả JS, cấu trúc dữ liệu, bảo toàn ID và chỉ số đáp án, mô phỏng luồng trả lời 301 câu, luồng đề thi lớp 7 và dữ liệu 18 đề viết. Chưa kiểm thử giao diện bằng trình duyệt thật ở đợt 08.
+- Phạm vi kiểm chứng: đã rà soát ngân hàng, sửa các lỗi nhận diện được và đối chiếu các nguồn trọng điểm. Chưa xác nhận mọi mục từ với cả ba PDF từ điển theo trang in, mọi văn bản với từng ấn bản gốc, hoặc mọi dẫn chứng của từng bài mẫu. Không coi đây là chứng nhận tuyệt đối về nội dung. Chưa triển khai GitHub Pages.

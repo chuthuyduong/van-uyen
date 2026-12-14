@@ -21,13 +21,13 @@ const WRITING_DATA = {
     },
     "tranh-bien": {
       "citation": "Báo Sài Gòn Giải Phóng, 02/12/2026",
-      "fact": "một nữ sinh, học sinh lớp 9 ở TP.HCM, giành huy chương vàng tranh biện đồng đội và huy chương bạc tranh biện cá nhân tại vòng chung kết quốc tế World Scholar’s Cup.",
+      "fact": "một nữ sinh lớp 9 ở TP.HCM, giành hai huy chương trong phần thi tranh biện (vàng đồng đội, bạc cá nhân) tại vòng chung kết quốc tế World Scholar’s Cup.",
       "url": "https://www.sggp.org.vn/nu-sinh-lop-9-tphcm-gianh-2-hcv-tranh-bien-tieng-anh-the-gioi-tai-my-post884777.html",
       "use": "Dùng minh họa việc rèn kĩ năng trình bày và bảo vệ luận điểm với lí lẽ. Thành tích không đủ để kết luận mọi đặc điểm tính cách của cá nhân."
     },
     "hung": {
       "citation": "VOV, 2025",
-      "fact": "Nguyễn Việt Hưng, học sinh THPT chuyên Chu Văn An, đạt thủ khoa toàn quốc hai tổ hợp A01 và D01, tự học và không học thêm bên ngoài.",
+      "fact": "một học sinh THPT tại Hà Nội đạt thủ khoa toàn quốc hai tổ hợp A01 và D01, tự học và không học thêm bên ngoài.",
       "url": "https://vov.vn/xa-hoi/thu-khoa-kep-o-ha-noi-dap-xe-10-km-den-truong-moi-ngay-khong-hoc-them-post1215089.vov",
       "use": "Minh họa năng lực tự học và tinh thần vượt khó; không phủ nhận việc tìm sự trợ giúp phù hợp."
     },
@@ -51,7 +51,7 @@ const WRITING_DATA = {
     },
     "phuc": {
       "citation": "Báo Huế ngày nay, 02/08/2025",
-      "fact": "Trần Gia Phúc, học sinh THPT chuyên Quốc Học – Huế, duy trì việc học đều đặn và trở thành thủ khoa khối B00 của TP. Huế với 29,25 điểm trong kì thi tốt nghiệp THPT 2025.",
+      "fact": "một học sinh THPT tại Huế duy trì việc học đều đặn và trở thành thủ khoa khối B00 của TP. Huế với 29,25 điểm trong kì thi tốt nghiệp THPT 2025.",
       "url": "https://huengaynay.vn/giao-duc/hoc-deu-moi-ngay-de-thanh-thu-khoa-156332.html",
       "use": "Minh họa việc chia đều thời gian và tích lũy kiến thức mỗi ngày."
     },
@@ -242,9 +242,9 @@ const WRITING_DATA = {
           "ideas": [
             "Nhiều bạn trẻ có chính kiến, dám bày tỏ và bảo vệ quan điểm bằng lí lẽ, biết từ chối điều sai trái.",
             "Lợi ích: tự tin khi ra quyết định, hạn chế bị lôi kéo, phát triển tư duy phản biện và khả năng thuyết phục, nhận được sự tôn trọng.",
-            "Bằng chứng: Báo Sài Gòn Giải Phóng (2/12/2026) ghi nhận một nữ sinh đạt huy chương vàng tranh biện đồng đội và huy chương bạc tranh biện cá nhân tại World Scholar’s Cup."
+            "Bằng chứng: Báo Sài Gòn Giải Phóng (2/12/2026) ghi nhận một nữ sinh đạt hai huy chương trong phần thi tranh biện (vàng đồng đội, bạc cá nhân) tại World Scholar’s Cup."
           ],
-          "model": "Ngược lại, nhiều bạn trẻ chủ động tìm hiểu vấn đề, tự tin trình bày và bảo vệ ý kiến bằng lí lẽ. Báo Sài Gòn Giải Phóng ngày 2/12/2026 ghi nhận một nữ sinh, học sinh lớp 9 tại TP.HCM, đạt huy chương vàng tranh biện đồng đội và huy chương bạc tranh biện cá nhân tại vòng chung kết World Scholar’s Cup. Việc rèn luyện tư duy và lập luận giúp người trẻ giao tiếp tự tin, học hỏi từ người khác và đưa ra lựa chọn có căn cứ."
+          "model": "Ngược lại, nhiều bạn trẻ chủ động tìm hiểu vấn đề, tự tin trình bày và bảo vệ ý kiến bằng lí lẽ. Báo Sài Gòn Giải Phóng ngày 2/12/2026 ghi nhận một nữ sinh lớp 9 tại TP.HCM, đạt hai huy chương trong phần thi tranh biện (vàng đồng đội, bạc cá nhân) tại vòng chung kết World Scholar’s Cup. Việc rèn luyện tư duy và lập luận giúp người trẻ giao tiếp tự tin, học hỏi từ người khác và đưa ra lựa chọn có căn cứ."
         },
         {
           "heading": "Giải pháp",
@@ -328,9 +328,9 @@ const WRITING_DATA = {
           "ideas": [
             "Nhiều bạn trẻ tự lập, chủ động học hỏi và tự tìm cách giải quyết nhiệm vụ trước khi nhờ hỗ trợ.",
             "Lợi ích: phát triển năng lực tự học, kĩ năng giải quyết vấn đề, sự tự tin, làm chủ lựa chọn và giảm gánh nặng cho người thân.",
-            "Bằng chứng: VOV đưa tin Nguyễn Việt Hưng không học thêm bên ngoài, đạt thủ khoa kép toàn quốc A01 và D01 năm 2025 nhờ chủ động học tập."
+            "Bằng chứng: VOV đưa tin một học sinh tại Hà Nội không học thêm bên ngoài, chủ động học tập và đạt thủ khoa kép toàn quốc A01 và D01 năm 2025."
           ],
-          "model": "Nhiều bạn trẻ đã chứng minh sức mạnh của tinh thần tự lập bằng những thành tích đáng trân trọng. Theo VOV, Nguyễn Việt Hưng, học sinh Trường THPT chuyên Chu Văn An, không học thêm bên ngoài và đạt danh hiệu thủ khoa kép toàn quốc ở hai tổ hợp A01, D01 năm 2025. Việc chủ động học hỏi giúp người trẻ hiểu sâu kiến thức, tự tin vào năng lực và có khả năng thích nghi khi hoàn cảnh thay đổi."
+          "model": "Nhiều bạn trẻ đã chứng minh sức mạnh của tinh thần tự lập bằng những thành tích đáng trân trọng. Theo VOV, một học sinh THPT tại Hà Nội không học thêm bên ngoài và đạt danh hiệu thủ khoa kép toàn quốc ở hai tổ hợp A01, D01 năm 2025. Việc chủ động học hỏi giúp người trẻ hiểu sâu kiến thức, tự tin vào năng lực và có khả năng thích nghi khi hoàn cảnh thay đổi."
         },
         {
           "heading": "Giải pháp",
@@ -416,9 +416,9 @@ const WRITING_DATA = {
           "ideas": [
             "Nhiều bạn trẻ sống có trách nhiệm, giữ lời hứa, thực hiện nghĩa vụ, biết nhận lỗi và hành động đúng trước quyền lợi của người khác.",
             "Lợi ích: được tin tưởng, tôn trọng, nâng cao uy tín, góp phần bảo vệ quyền lợi của mọi người và hiệu quả công việc chung.",
-            "Bằng chứng: VTV (24/11/2025) đưa tin Nguyễn Minh Thư và Vũ Ngọc Ánh Tuyên, học sinh lớp 8 ở Lâm Đồng, giao hơn 2,3 triệu đồng nhặt được cho công an để tìm người đánh rơi."
+            "Bằng chứng: VTV (24/11/2025) đưa tin hai học sinh lớp 8 ở Lâm Đồng giao hơn 2,3 triệu đồng nhặt được cho công an để tìm người đánh rơi."
           ],
-          "model": "Đáng trân trọng là vẫn có nhiều bạn trẻ hành xử có trách nhiệm trong đời sống. VTV ngày 24/11/2025 đưa tin hai học sinh lớp 8 ở Lâm Đồng là Nguyễn Minh Thư và Vũ Ngọc Ánh Tuyên đã mang hơn 2,3 triệu đồng nhặt được đến công an xã để tìm người đánh rơi. Hành động ấy thể hiện sự trung thực và ý thức đối với quyền lợi của người khác. Người sống có trách nhiệm sẽ tạo dựng được niềm tin và góp phần gìn giữ những giá trị tốt đẹp trong cộng đồng."
+          "model": "Đáng trân trọng là vẫn có nhiều bạn trẻ hành xử có trách nhiệm trong đời sống. VTV ngày 24/11/2025 đưa tin hai học sinh lớp 8 ở Lâm Đồng đã mang hơn 2,3 triệu đồng nhặt được đến công an xã để tìm người đánh rơi. Hành động ấy thể hiện sự trung thực và ý thức đối với quyền lợi của người khác. Người sống có trách nhiệm sẽ tạo dựng được niềm tin và góp phần gìn giữ những giá trị tốt đẹp trong cộng đồng."
         },
         {
           "heading": "Giải pháp",
@@ -501,9 +501,9 @@ const WRITING_DATA = {
           "ideas": [
             "Nhiều bạn trẻ chủ động bắt đầu đúng lúc, học tập đều đặn, thực hiện nhiệm vụ theo kế hoạch.",
             "Lợi ích: có đủ thời gian chuẩn bị, kiểm tra và hoàn thiện công việc, giảm áp lực sát hạn, nâng cao hiệu quả, giữ uy tín với tập thể.",
-            "Bằng chứng: Báo Huế ngày nay ghi nhận Trần Gia Phúc học đều mỗi ngày, đạt 29,25 điểm và trở thành thủ khoa khối B00 của TP. Huế năm 2025."
+            "Bằng chứng: Báo Huế ngày nay ghi nhận một học sinh ở Huế học đều mỗi ngày, đạt 29,25 điểm và trở thành thủ khoa khối B00 của TP. Huế năm 2025."
           ],
-          "model": "Trái lại, những bạn trẻ biết làm việc đúng lúc thường có thời gian đào sâu kiến thức, sửa chữa sai sót và chủ động trước thử thách. Báo Huế ngày nay đưa tin Trần Gia Phúc, học sinh Trường THPT chuyên Quốc Học - Huế, duy trì việc học đều đặn và đạt 29,25 điểm, trở thành thủ khoa khối B00 của thành phố trong kì thi tốt nghiệp THPT năm 2025. Thành quả ấy gợi nhắc giá trị của những nỗ lực được tích lũy mỗi ngày."
+          "model": "Trái lại, những bạn trẻ biết làm việc đúng lúc thường có thời gian đào sâu kiến thức, sửa chữa sai sót và chủ động trước thử thách. Báo Huế ngày nay đưa tin một học sinh THPT tại Huế duy trì việc học đều đặn và đạt 29,25 điểm, trở thành thủ khoa khối B00 của thành phố trong kì thi tốt nghiệp THPT năm 2025. Thành quả ấy gợi nhắc giá trị của những nỗ lực được tích lũy mỗi ngày."
         },
         {
           "heading": "Giải pháp",
@@ -657,17 +657,17 @@ const WRITING_DATA = {
           "heading": "Ý nghĩa đối với cá nhân",
           "ideas": [
             "Kiến thức vững, biết tự học",
-            "Bằng chứng: Nguyễn Việt Hưng chủ động tự học"
+            "Bằng chứng: một học sinh tại Hà Nội chủ động tự học"
           ],
-          "model": "VOV đưa tin năm 2025, Nguyễn Việt Hưng, học sinh THPT chuyên Chu Văn An, đạt thành tích thủ khoa ở hai tổ hợp A01 và D01 nhờ quá trình học tập chủ động. Việc tự học giúp người học nhận ra điểm yếu, củng cố kiến thức và phát triển khả năng giải quyết vấn đề."
+          "model": "VOV đưa tin năm 2025, một học sinh THPT tại Hà Nội chủ động học tập và đạt thành tích thủ khoa ở hai tổ hợp A01 và D01. Việc tự học giúp người học nhận ra điểm yếu, củng cố kiến thức và phát triển khả năng giải quyết vấn đề."
         },
         {
           "heading": "Ý nghĩa đối với cộng đồng",
           "ideas": [
             "Tạo tập thể đáng tin cậy, hỗ trợ nhau tiến bộ",
-            "Bằng chứng: Trần Gia Phúc học đều mỗi ngày; từ đó liên hệ thói quen học đều"
+            "Bằng chứng: một học sinh ở Huế học đều mỗi ngày; từ đó liên hệ thói quen học đều"
           ],
-          "model": "Báo Huế ngày nay từng giới thiệu Trần Gia Phúc, thủ khoa B00 của Huế năm 2025, với thói quen học đều mỗi ngày. Nếu mỗi thành viên trong lớp đều có ý thức học tập như vậy, các hoạt động nhóm sẽ diễn ra hiệu quả hơn và việc hỗ trợ lẫn nhau sẽ có nền tảng vững chắc."
+          "model": "Báo Huế ngày nay từng giới thiệu một học sinh ở Huế, thủ khoa B00 của Huế năm 2025, với thói quen học đều mỗi ngày. Nếu mỗi thành viên trong lớp đều có ý thức học tập như vậy, các hoạt động nhóm sẽ diễn ra hiệu quả hơn và việc hỗ trợ lẫn nhau sẽ có nền tảng vững chắc."
         },
         {
           "heading": "Phản đề",
@@ -734,9 +734,9 @@ const WRITING_DATA = {
           "heading": "Ý nghĩa đối với cá nhân",
           "ideas": [
             "Giúp củng cố năng lực, sự tự tin",
-            "Ví dụ Nguyễn Việt Hưng tự học và đạt thành tích"
+            "Ví dụ một học sinh tại Hà Nội tự học và đạt thành tích"
           ],
-          "model": "VOV ghi nhận Nguyễn Việt Hưng, học sinh THPT chuyên Chu Văn An, đã tự học và đạt thủ khoa hai tổ hợp A01, D01 năm 2025. Sự nỗ lực bền bỉ trong hành trình ấy cho thấy việc kiên trì rèn luyện có thể mở rộng cơ hội phát triển."
+          "model": "VOV ghi nhận một học sinh THPT tại Hà Nội đã tự học và đạt thủ khoa hai tổ hợp A01, D01 năm 2025. Sự nỗ lực bền bỉ trong hành trình ấy cho thấy việc kiên trì rèn luyện có thể mở rộng cơ hội phát triển."
         },
         {
           "heading": "Ý nghĩa đối với cộng đồng",
@@ -1119,9 +1119,9 @@ const WRITING_DATA = {
           "heading": "Ý nghĩa đối với cá nhân",
           "ideas": [
             "Giúp tích lũy năng lực, xây dựng sự tự tin",
-            "Ví dụ Trần Gia Phúc học đều mỗi ngày"
+            "Ví dụ một học sinh ở Huế học đều mỗi ngày"
           ],
-          "model": "Theo Báo Huế ngày nay ngày 2/8/2025, Trần Gia Phúc duy trì việc học đều đặn và đạt 29,25 điểm tổ hợp B00 trong kì thi tốt nghiệp THPT 2025. Câu chuyện cho thấy sự tích lũy lâu dài có thể góp phần nâng cao năng lực và đem lại kết quả tốt."
+          "model": "Theo Báo Huế ngày nay ngày 2/8/2025, một học sinh ở Huế duy trì việc học đều đặn và đạt 29,25 điểm tổ hợp B00 trong kì thi tốt nghiệp THPT 2025. Câu chuyện cho thấy sự tích lũy lâu dài có thể góp phần nâng cao năng lực và đem lại kết quả tốt."
         },
         {
           "heading": "Ý nghĩa đối với cộng đồng",

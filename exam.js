@@ -7,8 +7,8 @@ const examById=id=>EXAMS.find(e=>e.id===id);
 const currentExam=()=>examSession&&examById(examSession.id);
 const pointFmt=n=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:2});
 const examDate=ms=>new Date(ms).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-function examSave(){try{localStorage.setItem(EXAM_KEY,JSON.stringify({current:examSession,history:examHistory}))}catch{}}
-function examCleanup(){if(examClock!==null)clearInterval(examClock);examClock=null;examView='';examSave()}
+function examSave(){vuSave('exam',{current:examSession,history:examHistory})}
+function examCleanup(){if(examClock!==null)clearInterval(examClock);examClock=null;examView=''}
 function examTotal(e){return e.questions.reduce((n,q)=>n+q.points,0)}
 function examAnswered(){return currentExam()?.questions.filter((_,i)=>String(examSession.answers[i]??'').trim()).length||0}
 function examRemaining(){return examSession?.endAt?Math.max(0,Math.ceil((examSession.endAt-Date.now())/1000)):null}
@@ -31,7 +31,7 @@ function startExam(id,replace=false){
    const html=`<div id="examReplace" class="exam-notice pending"><strong>Em đang có bài làm chưa hoàn tất.</strong><p>Nếu bắt đầu đề mới, bản nháp hoặc bài đang tự chấm sẽ được thay thế. Em có thể quay lại bài cũ.</p><div class="quiz-actions"><button class="outline" onclick="resumeExam()">Tiếp tục bài cũ</button><button class="primary" onclick="startExam('${id}',true)">Bắt đầu đề mới</button></div></div>`;
    if(box)box.outerHTML=html;else document.querySelector('.exam-mode').insertAdjacentHTML('beforebegin',html);document.getElementById('examReplace').scrollIntoView({behavior:'smooth',block:'center'});return
  }
- const student=prompt("Nhập họ tên hoặc mã học sinh do giáo viên cấp:",localStorage.getItem("vu-student")||"");if(!student?.trim())return;localStorage.setItem("vu-student",student.trim());examCleanup();let now=Date.now();
+ const student=vuProfile?.name||vuProfile?.email||"Khách";examCleanup();let now=Date.now();
  examSession={id,student:student.trim(),submissionId:crypto.randomUUID?.()||String(now),startedAt:now,endAt:examMode==='timed'?now+e.minutes*60000:null,phase:'taking',answers:{},marks:{},checked:{}};
  examSave();renderExam();
 }

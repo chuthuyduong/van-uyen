@@ -35,3 +35,9 @@ Giải nén toàn bộ thư mục van-uyen-main. Mở index.html trong trình du
 - Văn Bút: ẩn tên học sinh trong văn bản học liệu, giữ dẫn chứng và đường dẫn báo công khai; diễn đạt số liệu khảo sát AI đúng đối tượng sinh viên đại học. Không suy diễn thành quan hệ nhân quả.
 - Kiểm thử cú pháp tất cả JS, cấu trúc dữ liệu, bảo toàn ID và chỉ số đáp án, mô phỏng luồng trả lời 301 câu, luồng đề thi lớp 7 và dữ liệu 18 đề viết. Chưa kiểm thử giao diện bằng trình duyệt thật ở đợt 08.
 - Phạm vi kiểm chứng: đã rà soát ngân hàng, sửa các lỗi nhận diện được và đối chiếu các nguồn trọng điểm. Chưa xác nhận mọi mục từ với cả ba PDF từ điển theo trang in, mọi văn bản với từng ấn bản gốc, hoặc mọi dẫn chứng của từng bài mẫu. Không coi đây là chứng nhận tuyệt đối về nội dung. Chưa triển khai GitHub Pages.
+
+## Đợt 10 — tài khoản và quản lí học sinh
+Xem CAI-DAT-V10.md. Học liệu gốc giữ nguyên; bổ sung account.js, supabase-setup.sql, tích hợp đồng bộ, giao và nộp bài. Bản thử nghiệm chưa triển khai.
+
+## Đợt 10.1 — tự đăng ký và duyệt tài khoản
+Xem CAI-DAT-V10.1.md. Migration không xóa hồ sơ/bài làm. Đăng ký email và Google tùy cấu hình, xác minh email, quên mật khẩu, trạng thái chờ duyệt, từ chối và khóa; giáo viên thao tác trực tiếp. Chưa triển khai thực tế.

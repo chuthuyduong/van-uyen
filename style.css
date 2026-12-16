@@ -50,3 +50,5 @@ body{background:radial-gradient(ellipse at 12% 12%,#e9efe2 0,transparent 38%),ra
 @media(hover:hover){button.quest-card:hover,.lesson:hover,.tool:hover,.exam-card:hover,.wb-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #315d4920}}
 @media(max-width:850px){.nav{flex-wrap:wrap;gap:8px}.nav nav{display:flex;order:5;width:100%;overflow-x:auto;gap:4px}.nav nav button{white-space:nowrap;font-size:.83rem;padding:7px 9px}.quest-grid{gap:12px}.quest-card{min-height:180px}}
 @media(prefers-reduced-motion:reduce){.quest-card,.lesson,.tool,.exam-card,.wb-card,.progress span{transition:none}}
+
+.hv-focus{font-weight:800;text-decoration:underline;text-underline-offset:.18em}

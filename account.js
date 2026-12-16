@@ -8,7 +8,7 @@ const vuLinkError=vuAuthURL.searchParams.has('error')||vuAuthURL.searchParams.ha
 const vuDB=window.supabase?.createClient(vuURL,vuKey,{auth:{detectSessionInUrl:true,flowType:'implicit'}});
 let vuInitialized=false,vuSessionId=null,vuRecoveryId=null,vuReloading=false;
 const vuGoogleEnabled=window.VU_AUTH_CONFIG?.googleEnabled===true;
-const vuApprovalLabels={pending:'Chưa hoàn tất hồ sơ',approved:'Đang học',rejected:'Từ chối',locked:'Đã khóa'};
+const vuApprovalLabels={pending:'Hoàn thiện hồ sơ',approved:'Đang học',rejected:'Từ chối',locked:'Đã khóa'};
 function vuRedirect(kind){const u=new URL('./index.html',location.href);u.searchParams.set('vu_auth',kind);return u.href}
 function vuClearCallbackURL(){if(vuAuthHint||vuLinkError||vuAuthFragment.has('access_token')||vuAuthURL.searchParams.has('code')){const u=new URL(location.href);for(const x of ['vu_auth','error','error_code','error_description','code'])u.searchParams.delete(x);u.hash='';history.replaceState(null,'',u.href)}}
 function vuSetRecovery(id){vuRecoveryId=id;try{sessionStorage.setItem('vu-recovery-user',id)}catch{}}

@@ -15,7 +15,7 @@ const stats=()=>({done:all.filter(completed).length,correct:all.filter(x=>comple
 function save(){vuSave('progress',progress);updateCount()}
 function updateCount(){document.getElementById('wrongCount').textContent=stats().wrong}
 function scrollTopPage(){window.scrollTo({top:0,behavior:'instant'})}
-function home(){examCleanup();game=null;renderHome();scrollTopPage()}
+function home(){if(!vuRequireStudy())return;examCleanup();game=null;renderHome();scrollTopPage()}
 function pickGrade(n){state.grade=n;state.filter='Tất cả';state.skill='Tất cả';state.level='Tất cả';state.format='Tất cả';renderHome()}
 function pickFilter(f){state.filter=f;renderHome()}
 function pickSkill(f){state.skill=f;renderHome()}
@@ -24,7 +24,7 @@ function pickFormat(f){state.format=f;renderHome()}
 function eligible(x){return x.b.grade===state.grade&&(state.filter==='Tất cả'||x.b.genre===state.filter)&&(state.skill==='Tất cả'||x.q.type===state.skill)&&(state.level==='Tất cả'||x.q.level===state.level)&&(state.format==='Tất cả'||x.q.kind===state.format)}
 function getPool(){return all.filter(eligible)}
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function renderHome(){updateCount();let s=stats(), pool=getPool(),list=bank.filter(b=>pool.some(x=>x.b===b));app.innerHTML=`
+function renderHome(){if(!vuRequireStudy())return;updateCount();let s=stats(), pool=getPool(),list=bank.filter(b=>pool.some(x=>x.b===b));app.innerHTML=`
 <section class="hero"><div class="hero-content"><div class="eyebrow">Văn Du Ký · Hành trình học tập</div><h1>Vườn chữ,<br>muôn điều hay.</h1><p>Đọc văn bản, khám phá ngôn từ và luyện kĩ năng đọc hiểu qua những thử thách Ngữ văn.</p><button class="primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">Bắt đầu khám phá</button></div></section>
 <div class="stats"><div class="stat"><strong>${bank.length}</strong><span class="muted">Văn bản học tập</span></div><div class="stat"><strong>${all.length}</strong><span class="muted">Câu hỏi có lời giải</span></div><div class="stat"><strong>${s.done}/${all.length}</strong><span class="muted">Tiến độ của em</span></div></div>
 ${state.grade===8?examTeaser()+wbTeaser():''}
@@ -40,13 +40,13 @@ ${list.length?`<div class="grid">${list.map(b=>{let current=pool.filter(x=>x.b==
 <div class="section-title"><h2>Luyện theo kĩ năng</h2></div><div class="tools">${gradeTypes().map(t=>`<button class="tool" onclick="startType('${t}')"><strong>${t}</strong><span class="muted">${pool.filter(x=>x.q.type===t).length} câu hỏi phù hợp</span></button>`).join('')}<button class="tool" onclick="review()"><strong>Ôn lỗi sai</strong><span class="muted">${s.wrong} câu cần luyện lại (tất cả lớp)</span></button></div>
 <div class="section-title"><h2>Góc học liệu</h2></div><div class="tools">${[['Văn Các','Thư viện văn bản'],['Từ Uyển','Tra cứu từ ngữ'],['Văn Bút','Rèn luyện kĩ năng viết']].map(([n,d])=>`<button class="tool" onclick="soon('${n}')"><strong>${n}</strong><span class="muted">${d}${n==='Văn Bút'?' · Lớp 7, 8 và 9':n==='Văn Các'?' · Lớp 7':' · Sẽ sớm ra mắt'}</span></button>`).join('')}</div>`}
 function chooseG7(t){pickGrade(7);pickSkill(t);document.getElementById('library')?.scrollIntoView({behavior:'smooth'})}
-function soon(name){if(name==='Văn Các'){chooseG7(VC7);return}if(name==='Văn Bút'){writingHub(state.grade);return}examCleanup();game=null;app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button><div class="soon"><div class="eyebrow">Văn Uyển</div><h2>${esc(name)}</h2><p>Chuyên mục sẽ sớm ra mắt khi học liệu được hoàn thiện.</p><button class="primary" onclick="home()">Về Văn Du Ký</button></div>`;scrollTopPage()}
+function soon(name){if(!vuRequireStudy())return;if(name==='Văn Các'){chooseG7(VC7);return}if(name==='Văn Bút'){writingHub(state.grade);return}examCleanup();game=null;app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button><div class="soon"><div class="eyebrow">Văn Uyển</div><h2>${esc(name)}</h2><p>Chuyên mục sẽ sớm ra mắt khi học liệu được hoàn thiện.</p><button class="primary" onclick="home()">Về Văn Du Ký</button></div>`;scrollTopPage()}
 function chooseG9(t){state.grade=9;state.filter='Tất cả';state.skill=t;state.level='Tất cả';state.format='Tất cả';renderHome();document.getElementById('library')?.scrollIntoView({behavior:'smooth'})}
 function start(id){const b=bank.find(b=>b.id===id);begin(getPool().filter(x=>x.b===b),b.title)}
 function startType(t){begin(getPool().filter(x=>x.q.type===t),t)}
 function startMixed(){const pool=getPool();let mixed=shuffle(pool);if(pool.length>12){const kinds=Object.keys(FORMATS),selected=[];for(const k of kinds){const x=mixed.find(x=>x.q.kind===k);if(x)selected.push(x)}mixed=shuffle([...selected,...mixed.filter(x=>!selected.includes(x)).slice(0,12-selected.length)])}begin(mixed.slice(0,12),'Thử thách tổng hợp')}
 function review(){begin(all.filter(x=>completed(x)&&!correct(x.q,progress[x.key])),'Ôn lỗi sai')}
-function begin(items,title){examCleanup();
+function begin(items,title){if(!vuRequireStudy())return;examCleanup();
  if(!items.length){app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button><div class="panel empty"><h2>${esc(title)}</h2><p>Chưa có câu hỏi cần luyện trong mục này.</p><button class="primary" onclick="home()">Chọn hành trình</button></div>`;scrollTopPage();return}
  game={items,title,index:0,answers:{},drafts:{},revealed:{},orders:{}};
  for(const x of items){game.orders[x.key]=shuffle(x.q.options.map((_,i)=>i));if(x.q.kind==='order'&&correct(x.q,game.orders[x.key]))game.orders[x.key].reverse()}

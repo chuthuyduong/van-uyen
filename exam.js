@@ -14,7 +14,7 @@ function examAnswered(){return currentExam()?.questions.filter((_,i)=>String(exa
 function examRemaining(){return examSession?.endAt?Math.max(0,Math.ceil((examSession.endAt-Date.now())/1000)):null}
 function examTimeText(s){return s===null?'Không giới hạn':String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function examTeaser(){return `<section class="exam-banner"><div><span class="eyebrow">Lớp 8 · Cuối học kì I</span><h2>Thi thử đọc hiểu</h2><p>6 đề tự luận · 90 phút/đề · 10 điểm</p></div><button class="primary" onclick="examHub()">Vào phòng thi</button></section>`}
-function examHub(grade=state.grade===7?7:8){examCleanup();game=null;examView='hub';const active=currentExam(),recent=examHistory.filter(x=>examById(x.id).grade===grade).slice(0,5), pool=EXAMS.filter(e=>e.grade===grade);
+function examHub(grade=state.grade===7?7:8){if(!vuRequireStudy())return;examCleanup();game=null;examView='hub';const active=currentExam(),recent=examHistory.filter(x=>examById(x.id).grade===grade).slice(0,5), pool=EXAMS.filter(e=>e.grade===grade);
  app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button>
  <div class="exam-heading"><span class="eyebrow">Văn Du Ký · Lớp ${grade} · Cuối học kì I</span><h1>Thí Luyện</h1><p>Rèn luyện tự luận theo từng đề. Lời giải và hướng dẫn chấm chỉ xuất hiện sau khi nộp bài.</p></div>
  <div class="exam-notice"><strong>${pool.length} đề luyện tập · 90 phút · 10 điểm</strong><p>Đọc hiểu 6 điểm · Viết 4 điểm. Đề luyện tập tham khảo. Sau khi nộp, em có thể gửi bài cho giáo viên và đối chiếu hướng dẫn chấm.</p></div>
@@ -24,7 +24,7 @@ function examHub(grade=state.grade===7?7:8){examCleanup();game=null;examView='hu
  <section class="exam-history"><h2>Lịch sử điểm tự chấm</h2>${recent.length?recent.map(x=>`<div class="history-row"><div><strong>${esc(examById(x.id).title)}</strong><div class="muted">${examDate(x.at)} · ${x.timed?'Có thời gian':'Luyện tập'}</div></div><b>${pointFmt(x.score)} / ${examTotal(examById(x.id))}</b></div>`).join(''):'<p class="muted">Kết quả sẽ xuất hiện sau khi em hoàn tất tự chấm một đề.</p>'}</section>`;
  scrollTopPage();
 }
-function startExam(id,replace=false){
+function startExam(id,replace=false){if(!vuRequireStudy())return;
  const e=examById(id);if(!e)return;
  if(examSession&&examSession.phase!=='graded'&&!replace){
    const box=document.getElementById('examReplace');
@@ -35,7 +35,7 @@ function startExam(id,replace=false){
  examSession={id,student:student.trim(),submissionId:crypto.randomUUID?.()||String(now),startedAt:now,endAt:examMode==='timed'?now+e.minutes*60000:null,phase:'taking',answers:{},marks:{},checked:{}};
  examSave();renderExam();
 }
-function resumeExam(){if(!currentExam()){examHub();return}if(examSession.phase==='taking'){if(examRemaining()===0){submitExam(true);return}renderExam()}else renderExamMarking()}
+function resumeExam(){if(!vuRequireStudy())return;if(!currentExam()){examHub();return}if(examSession.phase==='taking'){if(examRemaining()===0){submitExam(true);return}renderExam()}else renderExamMarking()}
 function examInput(i,v){if(examSession?.phase!=='taking')return;if(examRemaining()===0){submitExam(true);return}examSession.answers[i]=v;examSave();const label=document.getElementById('examDone');if(label)label.textContent=examAnswered()+'/'+currentExam().questions.length+' câu đã làm';const nav=document.getElementById('examNav'+i);if(nav)nav.classList.toggle('answered',!!v.trim());const pending=document.getElementById('examConfirm');if(pending)pending.hidden=true}
 function examScroll(i){document.getElementById('examQ'+i)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderExam(){const e=currentExam();if(!e||examSession.phase!=='taking'){examHub();return}examCleanup();game=null;examView='taking';if(examRemaining()===0){submitExam(true);return}

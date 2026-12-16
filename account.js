@@ -29,7 +29,7 @@ function vuStatus(s){const el=document.getElementById('vuSync');if(el){el.textCo
 function vuReadGuest(k){try{return JSON.parse(localStorage.getItem(vuKeys[k])||'{}')}catch{return {}}}
 function vuApply(data){examCleanup();progress=data.progress||{};examSession=data.exam?.current||null;examHistory=data.exam?.history||[];wbStore=data.writing||{};game=null;wbTopic=null;updateCount()}
 function vuSave(k,data){
- if(vuMode==='named'){try{localStorage.setItem(vuLocalKey(k),JSON.stringify(data));if(k!=='quiz')vuStatus('Đã lưu trên thiết bị');return true}catch{vuStatus('Không lưu được trên thiết bị');return false}}
+ if(vuMode==='named'){try{localStorage.setItem(vuLocalKey(k),JSON.stringify(data));vuSyncMark(k);if(k!=='quiz')vuStatus('Đã lưu trên thiết bị');return true}catch{vuStatus('Không lưu được trên thiết bị');return false}}
  // Do not write or import anonymous progress in mandatory-login mode.
  if(!vuCanStudy())return false;
  vuPending[k]=JSON.parse(JSON.stringify(data));clearTimeout(vuTimer);vuStatus('Đang chờ đồng bộ…');vuTimer=setTimeout(vuFlush,700);return true;

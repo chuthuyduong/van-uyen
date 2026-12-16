@@ -14,7 +14,7 @@ function vuClearCallbackURL(){if(vuAuthHint||vuLinkError||vuAuthFragment.has('ac
 function vuSetRecovery(id){vuRecoveryId=id;try{sessionStorage.setItem('vu-recovery-user',id)}catch{}}
 function vuGetRecovery(){try{return sessionStorage.getItem('vu-recovery-user')}catch{return null}}
 function vuClearRecovery(){vuRecoveryId=null;try{sessionStorage.removeItem('vu-recovery-user')}catch{}}
-function vuCanStudy(){return vuMode==='account'&&vuProfile?.active===true&&vuProfile.email_verified===true&&vuProfile.approval_status==='approved'}
+function vuCanStudy(){return vuMode==='named'||vuMode==='account'&&vuProfile?.active===true&&vuProfile.email_verified===true&&vuProfile.approval_status==='approved'}
 function vuNavState(){const nav=document.querySelector('header .nav');if(nav)nav.inert=!vuCanStudy();document.body.classList.toggle('vu-locked',!vuCanStudy())}
 function vuRequireStudy(){if(vuCanStudy())return true;vuAccountPage();return false}
 
@@ -29,6 +29,7 @@ function vuStatus(s){document.getElementById('vuSync').textContent=s}
 function vuReadGuest(k){try{return JSON.parse(localStorage.getItem(vuKeys[k])||'{}')}catch{return {}}}
 function vuApply(data){examCleanup();progress=data.progress||{};examSession=data.exam?.current||null;examHistory=data.exam?.history||[];wbStore=data.writing||{};game=null;wbTopic=null;updateCount()}
 function vuSave(k,data){
+ if(vuMode==='named'){try{localStorage.setItem(vuLocalKey(k),JSON.stringify(data));return true}catch{vuStatus('Không lưu được trên thiết bị');return false}}
  // Do not write or import anonymous progress in mandatory-login mode.
  if(!vuCanStudy())return false;
  vuPending[k]=JSON.parse(JSON.stringify(data));clearTimeout(vuTimer);vuStatus('Đang chờ đồng bộ…');vuTimer=setTimeout(vuFlush,700);return true;
@@ -47,12 +48,11 @@ async function vuFlush(){
 window.addEventListener('beforeunload',e=>{if(vuSending||vuBusy||Object.keys(vuPending).length){e.preventDefault();e.returnValue=''}});
 async function vuInit(){
  vuApply({});vuNavState();
- if(!vuDB){vuMode='guest';vuHeader();vuStatus('Không tải được dịch vụ tài khoản');vuAuthPage('login','Chưa tải được dịch vụ tài khoản. Hãy kiểm tra mạng và tải lại trang.');return}
+ if(!vuDB){vuMode='guest';vuHeader();vuStatus('Không tải được dịch vụ tài khoản');vuGuestPage();return}
  try{
  const {data,error}=await vuDB.auth.getSession();if(error)throw error;
  vuSessionId=data.session?.user.id||null;vuInitialized=true;
- if(!data.session){vuClearRecovery();vuMode='guest';vuHeader();vuClearCallbackURL();vuStatus('Cần đăng nhập');
- if(vuAuthHint||vuLinkError)vuAuthPage('login',vuLinkError||vuAuthHint==='recovery'?'Liên kết không còn hiệu lực. Hãy yêu cầu gửi lại.':'Hãy đăng nhập bằng tài khoản đã đăng ký.');else vuAuthPage('login');return}
+ if(!data.session){vuClearRecovery();vuMode='guest';vuClearCallbackURL();vuGuestPage();return}
  const {data:userData,error:userError}=await vuDB.auth.getUser();
  if(userError||userData.user?.id!==vuSessionId)throw userError||new Error('Session changed');
  if(!vuLinkError&&(vuRecoveryId===vuSessionId||vuGetRecovery()===vuSessionId||(vuAuthHint==='recovery'&&vuAuthFragment.get('type')==='recovery'&&vuAuthFragment.has('access_token')))){
@@ -62,14 +62,16 @@ async function vuInit(){
  vuClearCallbackURL();
  const {data:p,error:pe}=await vuDB.from('vu_profiles').select('*').eq('id',vuSessionId).single();if(pe)throw pe;if(vuReloading||vuMode==='recovering')return;
  vuProfile=p;vuHeader();
+ if(p.role!=='teacher'){vuMode='guest';vuProfile=null;vuGuestPage();return}
  if(!p.active||!p.email_verified||p.approval_status!=='approved'){vuMode='blocked';vuHeader();vuStatus('Tài khoản chưa được cấp quyền học tập');vuAccountPage();return}
  const {data:rows,error:se}=await vuDB.from('vu_state').select('kind,data').eq('user_id',p.id);if(se)throw se;if(vuReloading||vuMode==='recovering')return;
  vuApply(Object.fromEntries(rows.map(r=>[r.kind,r.data])));vuMode='account';vuHeader();if(p.grade)state.grade=p.grade;vuStatus('Đã kết nối tài khoản');vuAccountPage();
- }catch(e){vuMode='blocked';vuApply({});vuHeader();vuError='Không kết nối được dữ liệu tài khoản. Kiểm tra cập nhật SQL và đường truyền.';vuAccountPage()}
+ }catch(e){vuMode='blocked';vuApply({});vuHeader();vuError='Không kết nối được dữ liệu tài khoản. Kiểm tra cập nhật SQL và đường truyền.';vuGuestPage()}
 }
 function vuShell(title,html){examCleanup();game=null;app.innerHTML='<div class="vu-page">'+(vuCanStudy()?'<button class="back" onclick="home()">‹ Về học liệu</button>':'')+'<h1>'+vuEsc(title)+'</h1><div id="vuStatus" role="status" aria-live="polite" class="vu-status"></div>'+html+'</div>';scrollTopPage()}
 function vuAccountPage(){
  vuPage='account';
+ if(vuMode==='named'){vuGuestPage();return}
  if(vuMode==='loading'){vuShell('Tài khoản','<p>Đang kiểm tra kết nối…</p>');return}
  if(vuMode==='recovering'){vuPasswordPage(true);return}
  if(vuMode==='blocked'){vuBlockedPage();return}
@@ -80,16 +82,17 @@ function vuAccountPage(){
 }
 function vuAuthPage(mode='login',message=''){
  if(vuMode!=='guest'){vuAccountPage();return}
+ if(mode==='register'||mode==='resend')mode='login';
  const login=mode==='login',register=mode==='register',forgot=mode==='forgot',resend=mode==='resend';
  const pw='<label>Mật khẩu<input id="vuPassword" type="password" '+(register?'minlength="10" autocomplete="new-password" placeholder="Ít nhất 10 ký tự"':'autocomplete="current-password"')+' required></label>';
  const fields=(register?'<label>Họ và tên<input id="vuRegName" type="text" maxlength="100" required autocomplete="name"></label><label>Khối lớp<select id="vuRegGrade" required><option value="">Chọn lớp</option><option value="7">Lớp 7</option><option value="8">Lớp 8</option><option value="9">Lớp 9</option></select></label>':'')+'<label>Email<input id="vuEmail" type="email" maxlength="254" required autocomplete="email" placeholder="ten@gmail.com"></label>'+((login||register)?pw:'')+(register?'<label>Nhập lại mật khẩu<input id="vuConfirmPass" type="password" minlength="10" required autocomplete="new-password"></label><p class="muted">Nhập thông tin của chính em. Họ tên, email, khối lớp và kết quả học tập được lưu để giáo viên quản lí. Đăng ký xong có thể vào học ngay. Email là thông tin tự khai.</p>':'');
  const label=login?'Đăng nhập':register?'Tạo tài khoản':forgot?'Gửi liên kết đặt lại mật khẩu':'Gửi lại email xác minh';
  vuShell(login||register?'Tài khoản Văn Uyển':forgot?'Quên mật khẩu':'Xác minh email',
- '<section class="vu-auth"><div class="vu-auth-art"><span class="seal">文苑</span><h2>Văn Uyển</h2><p>Học liệu Ngữ văn</p></div><div class="vu-auth-main">'+((login||register)?'<div class="vu-auth-tabs" role="group" aria-label="Chọn chế độ tài khoản"><button class="'+(login?'selected':'')+'" aria-pressed="'+login+'" onclick="vuAuthPage(&quot;login&quot;)">Đăng nhập</button><button class="'+(register?'selected':'')+'" aria-pressed="'+register+'" onclick="vuAuthPage(&quot;register&quot;)">Đăng ký</button></div>':'')+
+ '<section class="vu-auth"><div class="vu-auth-art"><span class="seal">文苑</span><h2>Văn Uyển</h2><p>Học liệu Ngữ văn</p></div><div class="vu-auth-main">'+((login||register)?'<div class="vu-auth-tabs" role="group" aria-label="Chọn chế độ tài khoản"><button class="'+(login?'selected':'')+'" aria-pressed="'+login+'" onclick="vuAuthPage(&quot;login&quot;)">Đăng nhập</button><button onclick="vuGuestPage()">Học sinh</button></div>':'')+
  '<form class="vu-form" onsubmit="vuAuthSubmit(event,&quot;'+mode+'&quot;)">'+fields+'<button class="primary" type="submit">'+label+'</button></form>'+
  (login?'<div class="vu-auth-links"><button class="back" onclick="vuAuthPage(&quot;forgot&quot;)">Quên mật khẩu?</button><span class="muted">Nếu không nhận được thư đặt lại mật khẩu, liên hệ giáo viên.</span></div>':(!register?'<button class="back" onclick="vuAuthPage(&quot;login&quot;)">Quay lại đăng nhập</button>':''))+
  (vuGoogleEnabled&&(login||register)?'<div class="vu-auth-divider">hoặc</div><button class="outline vu-google" onclick="vuGoogle(this)">Tiếp tục với Google</button>':'')+
- '<p class="muted">Đăng nhập để truy cập học liệu. Học sinh đăng ký và vào học ngay, không cần chờ duyệt.</p></div></section>');
+ '<p class="muted">Khu vực riêng của giáo viên. Học sinh chọn Học sinh để vào học.</p></div></section>');
  if(message)vuMsg(message)
 }
 function vuLoginError(err){
@@ -164,7 +167,7 @@ async function vuLoadDashboard(){
  const results=await Promise.all(queries);if(ticket!==vuDashboardTicket||!document.getElementById('vuDashboard'))return;
  if(results.some(r=>r.error)){document.getElementById('vuDashboard').textContent='Không tải được dữ liệu. Kiểm tra cấu hình và thử lại.';return}
  vuAssignments=results[0].data;vuSubmissions=results[1].data;vuPeople=results[2]?.data||[];vuProgress=results[3]?.data||[];
- if(teacher)vuTeacher();else vuStudent();
+ if(teacher){vuTeacher();void vuGuestDashboard()}else vuStudent();
 }
 function vuStudentName(id){const p=vuPeople.find(x=>x.id===id);return p?.name||p?.email||'Học sinh'}
 function vuStudent(){document.getElementById('vuDashboard').innerHTML='<h2>Bài được giao</h2>'+ (vuAssignments.map((a,i)=>'<article class="panel vu-card"><h3>'+vuEsc(a.title)+'</h3><p>'+vuEsc(a.instructions)+'</p><p class="muted">'+vuKinds[a.kind]+' · Hạn: '+vuDate(a.due_at)+' · '+(vuSubmissions.some(s=>s.assignment_id===a.id)?'Đã nộp':'Chưa nộp')+'</p><button class="primary" onclick="vuOpenAssignment('+i+')">Làm bài</button></article>').join('')||'<p>Chưa có bài được giao.</p>')+'<h2>Lịch sử bài nộp</h2>'+vuSubmissionList(false)}
@@ -196,6 +199,7 @@ async function vuAssign(e){e.preventDefault();const f=id=>document.getElementByI
 function vuOpenAssignment(i){const a=vuAssignments[i];if(!a)return;vuAssignment=a;if(a.kind==='quiz'){const b=bank.find(b=>b.id===a.content_id);if(!b)return;state.grade=b.grade;begin(all.filter(x=>x.b===b),b.title)}else if(a.kind==='exam'){examHub(EXAMS.find(t=>t.id===a.content_id)?.grade);startExam(a.content_id)}else{wbOpen(a.content_id)}}
 let vuSending=false;
 async function vuSend(kind,id,title,payload,opts={}){
+ if(vuMode==='named')return vuGuestSend(kind,id,title,payload,opts);
  if(vuSending)return false;vuSending=true;const button=document.getElementById('vuSubmit');if(button){button.disabled=true;button.textContent='Đang gửi…'}let sent=false;try{
  if(!vuCanStudy()||vuProfile.role!=='student'){alert('Đăng nhập bằng tài khoản học sinh để nộp bài.');return false}
  let assignment_id=vuAssignment?.kind===kind&&vuAssignment.content_id===id?vuAssignment.id:null;
@@ -208,7 +212,7 @@ async function vuSend(kind,id,title,payload,opts={}){
  sent=true;if(button){button.textContent='Đã gửi giáo viên';button.disabled=true}vuAssignment=null;return true;
  }catch(e){if(!opts.auto)alert('Không xác nhận được trạng thái bài nộp. Kiểm tra lịch sử trước khi gửi lại.');return false}finally{vuSending=false;if(button&&!sent){button.disabled=false;button.textContent='Gửi lại kết quả'}}
 }
-async function vuSubmitQuiz(auto=false){if(!game||!vuCanStudy()||vuProfile.role!=='student')return false;const g=game;if(g.sent)return true;const quiz=g.items,ids=[...new Set(quiz.map(x=>x.b.id))];const ok=await vuSend('quiz',ids.length===1&&quiz.length===bank.find(b=>b.id===ids[0])?.qs.length?ids[0]:'mixed',game.title,{answers:quiz.map(x=>({question:x.q.question,answer:x.q.kind==='written'?game.drafts[x.key]:valueText(x.q,game.answers[x.key]),result:correct(x.q,game.answers[x.key])?'Đạt':'Chưa đạt',self_assessed:x.q.kind==='written'}))},{id:g.submissionId,auto});if(ok)g.sent=true;return ok}
+async function vuSubmitQuiz(auto=false){if(!game||!vuCanStudy()||vuProfile.role!=='student')return false;const g=game;if(g.sent)return true;const quiz=g.items,ids=[...new Set(quiz.map(x=>x.b.id))];const ok=await vuSend('quiz',ids.length===1&&quiz.length===bank.find(b=>b.id===ids[0])?.qs.length?ids[0]:'mixed',game.title,{durationSeconds:Math.round((Date.now()-g.startedAt)/1000),answers:quiz.map(x=>({question:x.q.question,answer:x.q.kind==='written'?game.drafts[x.key]:valueText(x.q,game.answers[x.key]),result:correct(x.q,game.answers[x.key])?'Đạt':'Chưa đạt',self_assessed:x.q.kind==='written'}))},{id:g.submissionId,auto});if(ok)g.sent=true;return ok}
 function vuSubmitWriting(){if(!wbTopic)return;const d=wbGet(wbTopic.id);if(!d.essay.trim()){alert('Em chưa viết bài.');return}vuSend('writing',wbTopic.id,wbTopic.title,{text:wbText(wbTopic,d)})}
 function vuViewSubmission(i){const s=vuSubmissions[i];if(!s)return;const teacher=vuProfile.role==='teacher',payload=s.payload&&typeof s.payload==='object'?s.payload:{},body=typeof payload.text==='string'?'<pre class="vu-answer">'+vuEsc(payload.text)+'</pre>':(Array.isArray(payload.answers)?payload.answers:[]).filter(a=>a&&typeof a==='object').map((a,j)=>'<div class="panel vu-card"><strong>Câu '+(j+1)+': '+vuEsc(a.question)+'</strong><pre class="vu-answer">'+vuEsc(a.answer)+'</pre>'+(a.result?'<p>'+vuEsc(a.result)+(a.self_assessed?' (tự đánh giá)':' (kết quả luyện tập)')+'</p>':'')+'</div>').join('');vuShell(s.title,'<p class="muted">'+vuDate(s.submitted_at)+'</p>'+body+(payload.selfScore!=null?'<p>Điểm tự chấm tham khảo: '+vuEsc(payload.selfScore)+'</p>':'')+(teacher?'<form class="panel vu-form" onsubmit="vuGradeSubmission(event,'+i+')"><label>Điểm giáo viên /10 (có thể bỏ trống)<input id="vuScore" type="number" min="0" max="10" step="0.25" value="'+vuEsc(s.teacher_score??'')+'"></label><label>Nhận xét<textarea id="vuFeedback" rows="5">'+vuEsc(s.teacher_comment)+'</textarea></label><button class="primary">Lưu nhận xét</button></form>':'<div class="panel"><h3>Nhận xét của giáo viên</h3><p>'+vuEsc(s.teacher_comment||'Chưa có nhận xét')+'</p><p>Điểm: '+vuEsc(s.teacher_score??'—')+'</p></div>')+'<button class="outline" onclick="vuAccountPage()">Quay lại tài khoản</button>')}
 async function vuGradeSubmission(e,i){e.preventDefault();const n=document.getElementById('vuScore').value;const {error}=await vuDB.from('vu_submissions').update({teacher_score:n===''?null:Number(n),teacher_comment:document.getElementById('vuFeedback').value,graded_at:new Date().toISOString()}).eq('id',vuSubmissions[i].id);if(error)vuMsg('Không lưu được nhận xét.');else vuAccountPage()}
@@ -219,4 +223,4 @@ if(vuDB)vuDB.auth.onAuthStateChange((event,session)=>{
  vuReloading=true;vuMode='loading';vuPending={};clearTimeout(vuTimer);vuApply({});vuProfile=null;vuHeader();app.textContent='Đang chuyển tài khoản…';if(!id)vuClearRecovery();setTimeout(()=>location.reload(),0)
  }
 });
-vuInit();
+

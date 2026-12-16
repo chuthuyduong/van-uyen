@@ -48,7 +48,7 @@ function startMixed(){const pool=getPool();let mixed=shuffle(pool);if(pool.lengt
 function review(){begin(all.filter(x=>completed(x)&&!correct(x.q,progress[x.key])),'Ôn lỗi sai')}
 function begin(items,title){if(!vuRequireStudy())return;examCleanup();
  if(!items.length){app.innerHTML=`<button class="back" onclick="home()">‹ Về Văn Du Ký</button><div class="panel empty"><h2>${esc(title)}</h2><p>Chưa có câu hỏi cần luyện trong mục này.</p><button class="primary" onclick="home()">Chọn hành trình</button></div>`;scrollTopPage();return}
- game={items,title,submissionId:crypto.randomUUID(),index:0,answers:{},drafts:{},revealed:{},orders:{}};
+ game={items,title,submissionId:crypto.randomUUID(),startedAt:Date.now(),index:0,answers:{},drafts:{},revealed:{},orders:{}};
  for(const x of items){game.orders[x.key]=shuffle(x.q.options.map((_,i)=>i));if(x.q.kind==='order'&&correct(x.q,game.orders[x.key]))game.orders[x.key].reverse()}
  renderQuiz(true);
 }

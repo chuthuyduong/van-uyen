@@ -1,4 +1,4 @@
-// Văn Uyển v10.3. Chỉ dùng publishable key. Quyền được kiểm soát bằng RLS phía Supabase.
+// Văn Uyển v10.4. Chỉ dùng publishable key. Quyền được kiểm soát bằng RLS phía Supabase.
 const vuURL='https://xbmywmrnyawasutpgdxf.supabase.co';
 const vuKey='sb_publishable_NGXhMz7bXJs9iOGWJ_H6FQ_-ByMxa4l';
 const vuAuthURL=new URL(location.href);
@@ -52,7 +52,7 @@ async function vuInit(){
  const {data,error}=await vuDB.auth.getSession();if(error)throw error;
  vuSessionId=data.session?.user.id||null;vuInitialized=true;
  if(!data.session){vuClearRecovery();vuMode='guest';vuHeader();vuClearCallbackURL();vuStatus('Cần đăng nhập');
- if(vuAuthHint||vuLinkError)vuAuthPage('login',vuLinkError||vuAuthHint==='recovery'?'Liên kết không còn hiệu lực. Hãy yêu cầu gửi lại.':'Hãy đăng nhập sau khi xác minh email.');else vuAuthPage('login');return}
+ if(vuAuthHint||vuLinkError)vuAuthPage('login',vuLinkError||vuAuthHint==='recovery'?'Liên kết không còn hiệu lực. Hãy yêu cầu gửi lại.':'Hãy đăng nhập bằng tài khoản đã đăng ký.');else vuAuthPage('login');return}
  const {data:userData,error:userError}=await vuDB.auth.getUser();
  if(userError||userData.user?.id!==vuSessionId)throw userError||new Error('Session changed');
  if(!vuLinkError&&(vuRecoveryId===vuSessionId||vuGetRecovery()===vuSessionId||(vuAuthHint==='recovery'&&vuAuthFragment.get('type')==='recovery'&&vuAuthFragment.has('access_token')))){
@@ -82,14 +82,14 @@ function vuAuthPage(mode='login',message=''){
  if(vuMode!=='guest'){vuAccountPage();return}
  const login=mode==='login',register=mode==='register',forgot=mode==='forgot',resend=mode==='resend';
  const pw='<label>Mật khẩu<input id="vuPassword" type="password" '+(register?'minlength="10" autocomplete="new-password" placeholder="Ít nhất 10 ký tự"':'autocomplete="current-password"')+' required></label>';
- const fields=(register?'<label>Họ và tên<input id="vuRegName" type="text" maxlength="100" required autocomplete="name"></label><label>Khối lớp<select id="vuRegGrade" required><option value="">Chọn lớp</option><option value="7">Lớp 7</option><option value="8">Lớp 8</option><option value="9">Lớp 9</option></select></label>':'')+'<label>Email<input id="vuEmail" type="email" maxlength="254" required autocomplete="email" placeholder="ten@gmail.com"></label>'+((login||register)?pw:'')+(register?'<label>Nhập lại mật khẩu<input id="vuConfirmPass" type="password" minlength="10" required autocomplete="new-password"></label><p class="muted">Tên, email, lớp và kết quả học tập được lưu để giáo viên quản lí việc học. Xác minh email một lần, sau đó em có thể học ngay. Kết quả được lưu vào tài khoản và giáo viên có thể xem.</p>':'');
+ const fields=(register?'<label>Họ và tên<input id="vuRegName" type="text" maxlength="100" required autocomplete="name"></label><label>Khối lớp<select id="vuRegGrade" required><option value="">Chọn lớp</option><option value="7">Lớp 7</option><option value="8">Lớp 8</option><option value="9">Lớp 9</option></select></label>':'')+'<label>Email<input id="vuEmail" type="email" maxlength="254" required autocomplete="email" placeholder="ten@gmail.com"></label>'+((login||register)?pw:'')+(register?'<label>Nhập lại mật khẩu<input id="vuConfirmPass" type="password" minlength="10" required autocomplete="new-password"></label><p class="muted">Nhập thông tin của chính em. Họ tên, email, khối lớp và kết quả học tập được lưu để giáo viên quản lí. Đăng ký xong có thể vào học ngay. Email là thông tin tự khai.</p>':'');
  const label=login?'Đăng nhập':register?'Tạo tài khoản':forgot?'Gửi liên kết đặt lại mật khẩu':'Gửi lại email xác minh';
  vuShell(login||register?'Tài khoản Văn Uyển':forgot?'Quên mật khẩu':'Xác minh email',
  '<section class="vu-auth"><div class="vu-auth-art"><span class="seal">文苑</span><h2>Văn Uyển</h2><p>Học liệu Ngữ văn</p></div><div class="vu-auth-main">'+((login||register)?'<div class="vu-auth-tabs" role="group" aria-label="Chọn chế độ tài khoản"><button class="'+(login?'selected':'')+'" aria-pressed="'+login+'" onclick="vuAuthPage(&quot;login&quot;)">Đăng nhập</button><button class="'+(register?'selected':'')+'" aria-pressed="'+register+'" onclick="vuAuthPage(&quot;register&quot;)">Đăng ký</button></div>':'')+
  '<form class="vu-form" onsubmit="vuAuthSubmit(event,&quot;'+mode+'&quot;)">'+fields+'<button class="primary" type="submit">'+label+'</button></form>'+
- (login?'<div class="vu-auth-links"><button class="back" onclick="vuAuthPage(&quot;forgot&quot;)">Quên mật khẩu?</button><button class="back" onclick="vuAuthPage(&quot;resend&quot;)">Gửi lại email xác minh</button></div>':(!register?'<button class="back" onclick="vuAuthPage(&quot;login&quot;)">Quay lại đăng nhập</button>':''))+
+ (login?'<div class="vu-auth-links"><button class="back" onclick="vuAuthPage(&quot;forgot&quot;)">Quên mật khẩu?</button><span class="muted">Nếu không nhận được thư đặt lại mật khẩu, liên hệ giáo viên.</span></div>':(!register?'<button class="back" onclick="vuAuthPage(&quot;login&quot;)">Quay lại đăng nhập</button>':''))+
  (vuGoogleEnabled&&(login||register)?'<div class="vu-auth-divider">hoặc</div><button class="outline vu-google" onclick="vuGoogle(this)">Tiếp tục với Google</button>':'')+
- '<p class="muted">Đăng nhập để truy cập học liệu. Học sinh được vào học ngay sau khi xác minh email và hoàn tất hồ sơ.</p></div></section>');
+ '<p class="muted">Đăng nhập để truy cập học liệu. Học sinh đăng ký và vào học ngay, không cần chờ duyệt.</p></div></section>');
  if(message)vuMsg(message)
 }
 function vuLoginError(err){
@@ -98,7 +98,8 @@ function vuLoginError(err){
  if(err?.code==='email_provider_disabled')return 'Đăng nhập bằng email đang bị tắt.';
  if(err?.code==='weak_password')return 'Mật khẩu chưa đạt yêu cầu bảo mật. Hãy chọn mật khẩu mạnh hơn.';
  if(err?.code==='over_email_send_rate_limit')return 'Dịch vụ email đang vượt giới hạn gửi thư. Hãy thử lại sau.';
- if(err?.code==='email_not_confirmed')return 'Email chưa được xác minh. Hãy kiểm tra hộp thư hoặc gửi lại email xác minh.';
+ if(err?.code==='email_not_confirmed')return 'Tài khoản cũ chưa được kích hoạt. Hãy liên hệ giáo viên để kiểm tra.';
+ if(err?.code==='user_already_exists'||err?.code==='email_exists')return 'Email này đã có tài khoản. Hãy đăng nhập bằng mật khẩu của em.';
  if(err?.code==='invalid_credentials')return 'Email hoặc mật khẩu chưa đúng. Hãy kiểm tra lại.';
  if(err?.status===429)return 'Đã gửi quá nhiều yêu cầu. Hãy thử lại sau.';
  if(err?.name==='AuthRetryableFetchError'||err instanceof TypeError)return 'Không kết nối được với dịch vụ tài khoản. Kiểm tra mạng rồi thử lại.';
@@ -116,11 +117,11 @@ async function vuAuthSubmit(e,mode){
  if(password!==document.getElementById('vuConfirmPass').value){vuMsg('Hai mật khẩu chưa khớp.');return}
  const {data,error}=await vuDB.auth.signUp({email,password,options:{emailRedirectTo:vuRedirect('confirm'),data:{name,grade}}});if(error)throw error;
  if(data.session){location.reload();return}
- vuAuthPage('login','Nếu đăng ký thành công, email xác minh sẽ được gửi tới địa chỉ đã nhập. Kiểm tra hộp thư và thư rác. Nếu đã có tài khoản, hãy đăng nhập hoặc đặt lại mật khẩu.');return}
+ vuAuthPage('login','Chưa nhận được phiên đăng nhập. Nếu đã có tài khoản, hãy đăng nhập. Nếu không được, liên hệ giáo viên để kiểm tra cấu hình đăng ký.');return}
  if(mode==='forgot'){const {error}=await vuDB.auth.resetPasswordForEmail(email,{redirectTo:vuRedirect('recovery')});if(error)throw error;
  vuAuthPage('login','Nếu email hợp lệ và đã đăng ký, em sẽ nhận được liên kết đặt lại mật khẩu. Kiểm tra cả thư rác.');return}
  if(mode==='resend'){const {error}=await vuDB.auth.resend({type:'signup',email,options:{emailRedirectTo:vuRedirect('confirm')}});if(error)throw error;vuAuthPage('login','Nếu cần xác minh, email mới sẽ được gửi. Kiểm tra cả thư rác.');return}
- }catch(err){vuMsg(mode==='login'?vuLoginError(err):['signup_disabled','email_address_not_authorized','email_provider_disabled','weak_password','over_email_send_rate_limit'].includes(err?.code)||err?.status===429?vuLoginError(err):mode==='register'?'Chưa hoàn thành đăng ký. Liên hệ giáo viên để kiểm tra dịch vụ xác thực.':'Chưa gửi được yêu cầu. Thử lại sau hoặc liên hệ giáo viên.')}finally{b.disabled=false}
+ }catch(err){vuMsg(mode==='login'?vuLoginError(err):['signup_disabled','email_address_not_authorized','email_provider_disabled','weak_password','over_email_send_rate_limit','user_already_exists','email_exists'].includes(err?.code)||err?.status===429?vuLoginError(err):mode==='register'?'Chưa hoàn thành đăng ký. Liên hệ giáo viên để kiểm tra dịch vụ xác thực.':'Chưa gửi được yêu cầu. Thử lại sau hoặc liên hệ giáo viên.')}finally{b.disabled=false}
 }
 async function vuGoogle(button){
  if(!vuDB||!vuGoogleEnabled)return;button.disabled=true;
@@ -130,10 +131,10 @@ async function vuGoogle(button){
 function vuBlockedPage(){
  const p=vuProfile,status=p?.approval_status;
  if(!p||vuError){vuShell('Tài khoản','<div class="panel"><p>'+vuEsc(vuError||'Không tải được thông tin tài khoản.')+'</p><button class="outline" onclick="vuLogout()">Đăng xuất</button> <button class="outline" onclick="location.reload()">Kiểm tra lại</button></div>');return}
- const label=!p.email_verified?'Chưa xác minh email':vuApprovalLabels[status]||'Chưa kích hoạt';
- const detail=!p.email_verified?'Hãy xác minh email rồi đăng nhập lại.':status==='rejected'?'Yêu cầu chưa được giáo viên chấp thuận. Liên hệ giáo viên nếu cần.':status==='locked'?'Tài khoản đang tạm khóa. Liên hệ giáo viên để mở lại.':'Em hãy hoàn tất họ tên và khối lớp để bắt đầu học. Nếu đã đầy đủ, nhấn Kiểm tra lại.';
+ const label=!p.email_verified?'Chưa kích hoạt đăng nhập':vuApprovalLabels[status]||'Chưa kích hoạt';
+ const detail=!p.email_verified?'Tài khoản cũ chưa được kích hoạt. Hãy liên hệ giáo viên.':status==='rejected'?'Yêu cầu chưa được giáo viên chấp thuận. Liên hệ giáo viên nếu cần.':status==='locked'?'Tài khoản đang tạm khóa. Liên hệ giáo viên để mở lại.':'Em hãy hoàn tất họ tên và khối lớp để bắt đầu học. Nếu đã đầy đủ, nhấn Kiểm tra lại.';
  const edit=p.role==='student'&&p.email_verified&&status==='pending';
- vuShell(label,'<div class="panel vu-card"><p>'+vuEsc(p.name||p.email)+'</p><p>'+vuEsc(detail)+'</p><p class="muted">Tài khoản học sinh được kích hoạt tự động sau khi xác minh email và hoàn tất hồ sơ, trừ tài khoản bị khóa hoặc từ chối.</p></div>'+
+ vuShell(label,'<div class="panel vu-card"><p>'+vuEsc(p.name||p.email)+'</p><p>'+vuEsc(detail)+'</p><p class="muted">Tài khoản học sinh được kích hoạt tự động khi hoàn tất hồ sơ, trừ tài khoản bị khóa hoặc từ chối.</p></div>'+
  (edit?'<form class="panel vu-form" onsubmit="vuCompleteProfile(event)"><h2>Thông tin đăng ký</h2><label>Họ và tên<input id="vuRegName" required maxlength="100" value="'+vuEsc(p.name)+'"></label><label>Khối lớp<select id="vuRegGrade" required><option value="">Chọn lớp</option>'+[7,8,9].map(g=>'<option value="'+g+'" '+(p.grade===g?'selected':'')+'>Lớp '+g+'</option>').join('')+'</select></label><button class="primary" type="submit">Hoàn tất hồ sơ và vào học</button></form>':'')+
  '<div class="vu-tools"><button class="primary" onclick="location.reload()">Kiểm tra lại</button><button class="outline" onclick="vuPasswordPage()">Đổi mật khẩu</button><button class="outline" onclick="vuLogout()">Đăng xuất</button></div>');
 }
@@ -176,15 +177,15 @@ function vuRenderPeople(){
  const filter=document.getElementById('vuFilter').value,st=document.getElementById('vuStatusFilter').value,q=document.getElementById('vuSearch').value.trim().toLocaleLowerCase('vi');
  document.getElementById('vuPeople').innerHTML=vuPeople.map((p,i)=>({p,i})).filter(({p})=>(!filter||(filter==='none'?!p.grade:String(p.grade)===filter))&&(!st||p.approval_status===st)&&(!q||(p.name+' '+p.email).toLocaleLowerCase('vi').includes(q))).sort((a,b)=>Number(b.p.approval_status==='pending')-Number(a.p.approval_status==='pending')).map(({p,i})=>{
  const data=vuProgress.find(r=>r.user_id===p.id)?.data||{},done=all.filter(x=>Object.hasOwn(data,x.key)),right=done.filter(x=>correct(x.q,data[x.key])).length;
- return '<article class="panel vu-card"><div class="vu-person"><div><strong>'+vuEsc(p.name||p.email)+'</strong><p class="muted">'+vuEsc(p.email)+' · Lớp '+(p.grade||'—')+'</p><span class="vu-state vu-state-'+vuEsc(p.approval_status)+'">'+vuEsc(vuApprovalLabels[p.approval_status]||'Chưa kích hoạt')+'</span> <span class="muted">'+(p.email_verified?'Email đã xác minh':'Chưa xác minh email')+'</span><p>'+done.length+' câu đã luyện · '+right+' câu đạt</p></div><button class="'+(p.approval_status==='pending'?'primary':'outline')+'" onclick="vuEditStudent('+i+')">'+(p.approval_status==='pending'?'Xem hồ sơ':'Quản lí')+'</button></div></article>'}).join('')||'<p>Không có học sinh phù hợp.</p>'
+ return '<article class="panel vu-card"><div class="vu-person"><div><strong>'+vuEsc(p.name||p.email)+'</strong><p class="muted">'+vuEsc(p.email)+' · Lớp '+(p.grade||'—')+'</p><span class="vu-state vu-state-'+vuEsc(p.approval_status)+'">'+vuEsc(vuApprovalLabels[p.approval_status]||'Chưa kích hoạt')+'</span> <span class="muted">'+(p.email_verified?'Email tự khai':'Chưa kích hoạt đăng nhập')+'</span><p>'+done.length+' câu đã luyện · '+right+' câu đạt</p></div><button class="'+(p.approval_status==='pending'?'primary':'outline')+'" onclick="vuEditStudent('+i+')">'+(p.approval_status==='pending'?'Xem hồ sơ':'Quản lí')+'</button></div></article>'}).join('')||'<p>Không có học sinh phù hợp.</p>'
 }
 function vuEditStudent(i){
  const p=vuPeople[i];if(!p)return;
- vuShell('Quản lí học sinh','<form class="panel vu-form" onsubmit="vuUpdateStudent(event,'+i+')"><p>'+vuEsc(p.email)+' · '+(p.email_verified?'Đã xác minh':'Chưa xác minh email')+'</p><label>Họ tên<input id="vuName" maxlength="100" value="'+vuEsc(p.name)+'"></label><label>Khối lớp<select id="vuGrade"><option value="">Chưa chọn lớp</option>'+[7,8,9].map(g=>'<option value="'+g+'" '+(p.grade===g?'selected':'')+'>Lớp '+g+'</option>').join('')+'</select></label><label>Trạng thái<select id="vuApproveStatus">'+Object.entries(vuApprovalLabels).map(([k,v])=>'<option value="'+k+'" '+(p.approval_status===k?'selected':'')+(k==='approved'&&!p.email_verified?' disabled':'')+'>'+vuEsc(v)+'</option>').join('')+'</select></label><p class="muted">Học sinh được tự kích hoạt sau khi xác minh email, có tên và lớp. Từ chối hoặc khóa sẽ ngăn truy cập dữ liệu trực tuyến, không xóa bài làm.</p><button class="primary" type="submit">Lưu thay đổi</button><button type="button" class="outline" onclick="vuAccountPage()">Quay lại</button></form><h2>Bài đã nộp</h2>'+vuSubmissionList(true,p.id))
+ vuShell('Quản lí học sinh','<form class="panel vu-form" onsubmit="vuUpdateStudent(event,'+i+')"><p>'+vuEsc(p.email)+' · '+(p.email_verified?'Đã kích hoạt đăng nhập':'Chưa kích hoạt đăng nhập')+'</p><label>Họ tên<input id="vuName" maxlength="100" value="'+vuEsc(p.name)+'"></label><label>Khối lớp<select id="vuGrade"><option value="">Chưa chọn lớp</option>'+[7,8,9].map(g=>'<option value="'+g+'" '+(p.grade===g?'selected':'')+'>Lớp '+g+'</option>').join('')+'</select></label><label>Trạng thái<select id="vuApproveStatus">'+Object.entries(vuApprovalLabels).map(([k,v])=>'<option value="'+k+'" '+(p.approval_status===k?'selected':'')+(k==='approved'&&!p.email_verified?' disabled':'')+'>'+vuEsc(v)+'</option>').join('')+'</select></label><p class="muted">Học sinh được tự kích hoạt khi đăng ký đầy đủ họ tên và lớp. Từ chối hoặc khóa sẽ ngăn truy cập dữ liệu trực tuyến, không xóa bài làm.</p><button class="primary" type="submit">Lưu thay đổi</button><button type="button" class="outline" onclick="vuAccountPage()">Quay lại</button></form><h2>Bài đã nộp</h2>'+vuSubmissionList(true,p.id))
 }
 async function vuUpdateStudent(e,i){
  e.preventDefault();const p=vuPeople[i],name=document.getElementById('vuName').value.trim(),grade=document.getElementById('vuGrade').value,status=document.getElementById('vuApproveStatus').value;
- if(!p)return;if(status==='approved'&&(!name||!grade||!p.email_verified)){vuMsg('Học sinh cần xác minh email và có họ tên, lớp để kích hoạt.');return}
+ if(!p)return;if(status==='approved'&&(!name||!grade||!p.email_verified)){vuMsg('Học sinh cần có tài khoản đăng nhập hợp lệ, họ tên và lớp để kích hoạt.');return}
  if(['rejected','locked'].includes(status)&&status!==p.approval_status&&!confirm('Lưu trạng thái '+vuApprovalLabels[status]+' cho học sinh này? Bài làm vẫn được giữ.'))return;
  const b=e.target.querySelector('button[type=submit]');b.disabled=true;try{const {error}=await vuDB.rpc('vu_manage_student',{p_id:p.id,p_name:name,p_grade:grade?Number(grade):null,p_status:status});if(error)throw error;vuAccountPage()}catch{vuMsg('Không lưu được thay đổi. Kiểm tra lại trạng thái xác minh và quyền giáo viên.')}finally{b.disabled=false}
 }

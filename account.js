@@ -5,7 +5,7 @@ const vuAuthURL=new URL(location.href);
 const vuAuthHint=vuAuthURL.searchParams.get('vu_auth');
 const vuAuthFragment=new URLSearchParams(vuAuthURL.hash.slice(1));
 const vuLinkError=vuAuthURL.searchParams.has('error')||vuAuthURL.searchParams.has('error_code')||vuAuthFragment.has('error')||vuAuthFragment.has('error_code');
-const vuDB=window.supabase?.createClient(vuURL,vuKey,{auth:{detectSessionInUrl:true,flowType:'implicit'}});
+const vuDB=window.supabase?.createClient(vuURL,vuKey,{auth:{detectSessionInUrl:vuAuthHint!=='student-google',flowType:'implicit'}});
 let vuInitialized=false,vuSessionId=null,vuRecoveryId=null,vuReloading=false;
 const vuGoogleEnabled=window.VU_AUTH_CONFIG?.googleEnabled===true;
 const vuApprovalLabels={pending:'Hoàn thiện hồ sơ',approved:'Đang học',rejected:'Từ chối',locked:'Đã khóa'};
@@ -48,10 +48,12 @@ async function vuFlush(){
 window.addEventListener('beforeunload',e=>{if(vuSending||vuBusy||Object.keys(vuPending).length){e.preventDefault();e.returnValue=''}});
 async function vuInit(){
  vuApply({});vuNavState();
+ await vuStudentInit();
  if(!vuDB){vuMode='guest';vuHeader();vuStatus('Không tải được dịch vụ tài khoản');vuGuestPage();return}
  try{
  const {data,error}=await vuDB.auth.getSession();if(error)throw error;
  vuSessionId=data.session?.user.id||null;vuInitialized=true;
+ if(vuAuthHint==='student-google'){vuMode='guest';vuClearCallbackURL();vuGuestPage();if(!vuStudent)vuMsg('Chưa liên kết được Google. Em có thể thử lại hoặc học trên thiết bị này.');return}
  if(!data.session){vuClearRecovery();vuMode='guest';vuClearCallbackURL();vuGuestPage();return}
  const {data:userData,error:userError}=await vuDB.auth.getUser();
  if(userError||userData.user?.id!==vuSessionId)throw userError||new Error('Session changed');

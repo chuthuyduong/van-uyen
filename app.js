@@ -10,7 +10,7 @@ try{const saved=JSON.parse(localStorage.getItem('van-uyen-progress-v1')||'{}');i
 let game=null;
 const key=(b,i)=>b.id+':'+i;
 const all=bank.flatMap(b=>b.qs.map((q,i)=>({b,q,i,key:key(b,i)})));
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').normalize('NFC').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const has=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
 function correct(q,value){if(q.kind==='multi'||q.kind==='find')return Array.isArray(value)&&Array.isArray(q.answer)&&new Set(value.map(Number)).size===q.answer.length&&value.length===q.answer.length&&q.answer.every(v=>value.map(Number).includes(Number(v)));if(q.kind==='match'||q.kind==='order')return Array.isArray(value)&&value.length===q.answer.length&&value.every((v,i)=>v===q.answer[i]);return value===q.answer}
 const completed=x=>has(progress,x.key)&&progress[x.key]!==null;

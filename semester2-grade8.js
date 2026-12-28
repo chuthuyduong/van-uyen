@@ -9,7 +9,7 @@ window.BANK.push(...[
     "title": "Mắt sói (trích)",
     "theme": "Chân dung cuộc sống",
     "icon": "冊",
-    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển (đã duyệt trên Google Sheets).",
+    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển.",
     "text": "Mở văn bản tương ứng trong SGK trước khi trả lời. Văn Uyển không chép lại toàn văn tác phẩm.",
     "qs": [
       {
@@ -422,7 +422,7 @@ window.BANK.push(...[
     "title": "Lặng lẽ Sa Pa (trích)",
     "theme": "Chân dung cuộc sống",
     "icon": "冊",
-    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển (đã duyệt trên Google Sheets).",
+    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển.",
     "text": "Mở văn bản tương ứng trong SGK trước khi trả lời. Văn Uyển không chép lại toàn văn tác phẩm.",
     "qs": [
       {
@@ -835,7 +835,7 @@ window.BANK.push(...[
     "title": "Bếp lửa",
     "theme": "Chân dung cuộc sống",
     "icon": "♪",
-    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển (đã duyệt trên Google Sheets).",
+    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển.",
     "text": "Mở văn bản tương ứng trong SGK trước khi trả lời. Văn Uyển không chép lại toàn văn tác phẩm.",
     "qs": [
       {
@@ -1059,7 +1059,7 @@ window.BANK.push(...[
     "title": "Thực hành tiếng Việt",
     "theme": "Chân dung cuộc sống",
     "icon": "字",
-    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển (đã duyệt trên Google Sheets).",
+    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển.",
     "text": "Đọc ngữ liệu trong từng câu hỏi. Với bài tập dẫn chiếu SGK, mở bài tập tương ứng trong sách.",
     "qs": [
       {
@@ -1325,7 +1325,7 @@ window.BANK.push(...[
     "title": "Chiếc lá cuối cùng (trích)",
     "theme": "Chân dung cuộc sống",
     "icon": "冊",
-    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển (đã duyệt trên Google Sheets).",
+    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển.",
     "text": "Mở văn bản tương ứng trong SGK trước khi trả lời. Văn Uyển không chép lại toàn văn tác phẩm.",
     "qs": [
       {
@@ -1549,7 +1549,7 @@ window.BANK.push(...[
     "title": "Củng cố, mở rộng",
     "theme": "Chân dung cuộc sống",
     "icon": "冊",
-    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển (đã duyệt trên Google Sheets).",
+    "source": "SGK Ngữ văn 8, tập hai, Bài 6 – Chân dung cuộc sống. Ngân hàng Văn Uyển.",
     "text": "Đọc lại các văn bản được nêu trong câu hỏi trong SGK trước khi luyện tập.",
     "qs": [
       {
@@ -1576,4 +1576,3 @@ window.BANK.push(...[
     ]
   }
 ]);
-

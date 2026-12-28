@@ -374,3 +374,11 @@ header{background:#fffaf0;box-shadow:0 4px 16px #27372912}
 @media(max-width:900px){.vu-lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.vu-catalog .vu-catalog-hero{grid-template-columns:1fr}.vu-hero-copy{padding:26px}.vu-hero-art{min-height:180px;background-position:70% 50%}.vu-hero-art:before{background:linear-gradient(180deg,#193e35 0%,transparent 38%)}.vu-lesson-grid{grid-template-columns:1fr}.vu-catalog-controls{padding:15px}.vu-lesson-card{min-height:150px}}
 @media(prefers-reduced-motion:reduce){.vu-main-action,.vu-grade-tab,.vu-lesson-card,.vu-unit-card,.vu-lesson-arrow,.option{transition:none;transform:none}}
+
+.vu-knowledge-section{margin:20px 0 28px}
+.vu-knowledge-section h3{margin:20px 0 12px;font-size:1.28rem}
+.vu-knowledge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vu-knowledge-card{padding:14px 17px;border:1px solid #d9ceb8;background:#fffdf8;border-radius:13px;box-shadow:0 3px 0 #e5dac4;line-height:1.7;min-width:0}
+.vu-knowledge-card summary{font-weight:700;cursor:pointer;color:#184e45}
+.vu-knowledge-card p{margin:10px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:650px){.vu-knowledge-grid{grid-template-columns:1fr}}

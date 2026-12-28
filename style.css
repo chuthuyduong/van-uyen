@@ -121,3 +121,39 @@ body.vu-locked .vu-page>h1{text-align:center;margin:22px 0 20px;letter-spacing:-
  .stat strong{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.quest-card,.stat,.lesson,.tool,.exam-card,.wb-card,.progress span{transition:none}}
+
+/* v14.7.2 — curriculum navigation, independent of guest/account permissions. */
+.vu-catalog{display:grid;gap:28px}
+.vu-catalog .vu-catalog-hero{min-height:300px}
+.vu-catalog-controls{scroll-margin-top:100px}
+.vu-catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.vu-catalog-heading h2{margin:0;font-size:clamp(1.45rem,2.5vw,1.9rem);letter-spacing:-.035em}
+.vu-catalog-heading p{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.vu-grade-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.vu-grade-tab{min-height:52px;background:#fffdf8;border:1px solid #d0dbd1;border-radius:13px;font-weight:600;padding:10px 5px;white-space:nowrap}
+.vu-grade-tab:hover,.vu-grade-tab.is-active{background:#205c57;color:#fff;border-color:#205c57}
+.vu-catalog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.vu-semester-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:13px;background:#e9e5dc}
+.vu-semester-tabs button{padding:8px 17px;border:0;background:transparent;border-radius:10px;font-weight:600;color:#596e69}
+.vu-semester-tabs button.is-active{background:#fffdf8;color:#205c57;box-shadow:0 2px 6px #203c3914}
+.vu-lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.vu-lesson-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:175px;padding:20px;text-align:left;overflow:hidden;border:1px solid #c8d9c8;border-radius:20px;background:#e6efe4}
+.vu-lesson-card:nth-child(4n+2){background:#f4e1d6;border-color:#e1c9bb}
+.vu-lesson-card:nth-child(4n+3){background:#dce9f2;border-color:#c5d7e4}
+.vu-lesson-card:nth-child(4n+4){background:#f7e7b7;border-color:#e5d19c}
+.vu-lesson-card:hover,.vu-unit-card:hover{box-shadow:0 8px 20px #203c3916;transform:translateY(-2px)}
+.vu-lesson-number{font-weight:700;font-size:.81rem;color:#425b53}
+.vu-lesson-card h3{font-size:1.27rem;letter-spacing:-.025em;margin:12px 0 20px;line-height:1.35}
+.vu-lesson-status{font-size:.79rem;color:#596e69;margin-top:auto;font-weight:500;padding-right:25px}
+.vu-lesson-status.is-ready{color:#205c57;font-weight:700}
+.vu-lesson-arrow{position:absolute;right:20px;bottom:20px;font-size:1.1rem;color:#205c57}
+.vu-selected-lesson h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 8px;letter-spacing:-.035em}
+.vu-unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vu-unit-card{display:flex;align-items:center;gap:13px;text-align:left;padding:16px;min-height:90px;border:1px solid #d0dbd1;background:#fffdf8;border-radius:16px;transition:transform .15s,box-shadow .15s}
+.vu-unit-card strong{display:block;line-height:1.4}
+.vu-unit-card small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:5px}
+.vu-unit-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:12px;background:#e6efe4;color:#205c57;font-size:1.2rem}
+.vu-unit-arrow{margin-left:auto;color:#205c57}
+.vu-empty{padding:21px;border:1px dashed #b9c8bb;border-radius:16px;background:#fffdf8;color:#596e69}
+@media(max-width:700px){.vu-grade-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.vu-unit-grid{grid-template-columns:1fr}.vu-catalog{gap:20px}.vu-catalog .vu-catalog-hero{min-height:255px}.vu-catalog-heading{align-items:flex-start}.vu-grade-tab{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.vu-unit-card,.vu-lesson-card{transition:none;transform:none}}

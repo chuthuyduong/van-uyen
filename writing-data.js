@@ -5,7 +5,7 @@ const WRITING_DATA = {
       "citation": "Tạp chí Khoa học Trường Đại học Mở Hà Nội, 2026",
       "fact": "Khảo sát 1.015 sinh viên tại 13 trường đại học, 50,64% người tham gia tự nhận có sự phụ thuộc vào AI.",
       "url": "https://jshou.edu.vn/houjs/article/download/1422/1179",
-      "use": "Dùng để bàn về nguy cơ phụ thuộc vào công cụ. Đây là khảo sát sinh viên; không dùng để kết luận học sinh lười nhác hay quy kết nguyên nhân."
+      "use": "Minh họa nguy cơ phụ thuộc vào AI trong học tập ở nhóm sinh viên được khảo sát."
     },
     "hien": {
       "citation": "Báo Hà Tĩnh, 21/01/2025",
@@ -47,7 +47,7 @@ const WRITING_DATA = {
       "citation": "Tạp chí Khoa học Trường Đại học Sư phạm Hà Nội, 2023",
       "fact": "Nghiên cứu của Nguyễn Thị Ngọc Bé, Tạ Thị Thúy và Nguyễn Thị Phượng trên 437 học sinh THPT tại Nghệ An ghi nhận tương quan thuận giữa mức độ nghiện điện thoại thông minh, cô đơn và trì hoãn học tập.",
       "url": "https://vjol.info.vn/DHSP-GD/vi/article/view/84158/",
-      "use": "Nghiên cứu cắt ngang chỉ cho thấy mối liên hệ, không khẳng định điện thoại là nguyên nhân trực tiếp của trì hoãn."
+      "use": "Nghiên cứu cắt ngang ghi nhận mối liên hệ giữa việc sử dụng điện thoại và sự trì hoãn."
     },
     "phuc": {
       "citation": "Báo Huế ngày nay, 02/08/2025",
@@ -65,7 +65,7 @@ const WRITING_DATA = {
       "citation": "VTV, 28/03/2025",
       "fact": "Một nữ sinh lớp 11 tại thành phố Vinh phải điều trị ở bệnh viện sau vụ bạo lực học đường.",
       "url": "https://vtv.vn/xa-hoi/nghe-an-nu-sinh-lop-11-bi-danh-hoi-dong-dan-toi-chan-thuong-vung-mat-20250327215659435.htm",
-      "use": "Minh họa hậu quả của bạo lực học đường; không suy diễn về động cơ của người chứng kiến."
+      "use": "Minh họa hậu quả của bạo lực học đường."
     },
     "tu-thien": {
       "citation": "Tuổi Trẻ, 17/11/2025",
@@ -483,7 +483,7 @@ const WRITING_DATA = {
           "ideas": [
             "Chủ quan: thiếu kĩ năng quản lí thời gian, chưa biết ưu tiên nhiệm vụ, sợ thất bại, ngại việc khó hoặc cầu toàn, thiếu động lực.",
             "Khách quan: điện thoại, mạng xã hội và trò chơi gây sao nhãng; nhiệm vụ quá nhiều hoặc chưa rõ yêu cầu; môi trường học tập thiếu tập trung.",
-            "Phân tích: điện thoại và các hoạt động giải trí có thể làm gián đoạn sự tập trung; nghiên cứu ghi nhận mối liên hệ, không khẳng định quan hệ nhân quả."
+            "Phân tích: điện thoại và các hoạt động giải trí có thể làm gián đoạn sự tập trung; nghiên cứu ghi nhận mối liên hệ giữa hai hiện tượng."
           ],
           "model": "Trì hoãn có thể bắt nguồn từ việc thiếu kế hoạch, sợ làm sai, cảm thấy nhiệm vụ quá khó hoặc chưa biết bắt đầu từ đâu. Những thông báo trên điện thoại và thú vui giải trí dễ kéo sự chú ý khỏi công việc. Khi quen chọn cảm giác dễ chịu tức thời, người trẻ càng khó duy trì tiến độ và dễ tiếp tục trì hoãn ở lần sau."
         },

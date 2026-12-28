@@ -5,7 +5,7 @@ const s=(type,level,question,options,answer,explanation,kind='single')=>({type,l
 const v=(q,o,a,e,l='Thông hiểu',k='single')=>s(VC7,l,q,o,a,e,k);
 const n=(q,o,a,e,l='Nhận biết',k='single')=>s(VN7,l,q,o,a,e,k);
 const w=(question,model,criteria)=>({...v(question,[],true,'Đối chiếu câu trả lời với các tiêu chí; chấp nhận cách diễn đạt tương đương.','Vận dụng','written'),model,criteria});
-const b=(id,title,theme,text,qs)=>({id:'g7-'+id,grade:7,semester:1,genre:'Truyện',title,theme,icon:'📖',source:'Ngữ liệu tự biên soạn dành cho luyện tập, không trích từ tác phẩm đã xuất bản.',text,qs});
+const b=(id,title,theme,text,qs)=>({id:'g7-'+id,grade:7,semester:1,genre:'Truyện',title,theme,icon:'📖',source:'Văn Uyển, ngữ liệu tự biên soạn.',text,qs});
 window.BANK.push(
 b('ao-mua','Chiếc áo mưa','Sự quan tâm giữa bạn bè',`Tan học, trời đổ mưa. Tôi đứng dưới mái hiên, nhìn những bạn đã được đón về. An vẫn đứng cạnh tôi. Bạn có hai chiếc áo mưa trong cặp. An đưa tôi một chiếc và nói: “Cậu mặc đi, mai trả cũng được!” Tôi ngập ngừng vì hôm qua mình vừa giận An. Bạn vẫn mỉm cười. Trên đường về, tôi nghĩ đến lời nói nóng nảy của mình. Sáng hôm sau, tôi trả áo và xin lỗi An.`,[
 v('Truyện được kể theo ngôi nào?',['Thứ nhất','Thứ ba','Thứ hai','Không xác định'],0,'Người kể xưng “tôi”, trực tiếp tham gia sự việc.','Nhận biết'),

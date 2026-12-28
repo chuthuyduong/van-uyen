@@ -222,7 +222,7 @@ const units=[
     "title": "Lai Tân – đọc hiểu",
     "theme": "Tiếng cười châm biếm bộ máy cai trị",
     "text": "Tóm lược bản dịch nghĩa: người đứng đầu nhà giam ngày ngày đánh bạc; cảnh trưởng tham lam lấy tiền của phạm nhân bị áp giải; huyện trưởng chong đèn làm việc công. Câu kết nhận xét Lai Tân vẫn thái bình như trước. Bản tóm lược để luyện đọc, không phải nguyên văn bản dịch thơ.",
-    "source": "Hồ Chí Minh, Nhật kí trong tù; SGK Ngữ văn 8, tập một, Bài 4, tr. 85–86 (ảnh đối chiếu).",
+    "source": "Hồ Chí Minh, Nhật kí trong tù; SGK Ngữ văn 8, tập một, Bài 4, tr. 85–86.",
     "icon": "詩",
     "qs": []
   },
@@ -234,7 +234,7 @@ const units=[
     "title": "Hài kịch – lời thoại và xung đột",
     "theme": "Thói háo danh",
     "text": "Đoạn kịch tự soạn. [Phòng khách. Một người chủ mới khoác áo sang, liên tục soi gương.] Chủ: Từ nay anh cứ gọi tôi là ngài nhé! Người giúp việc: Thưa ngài, hóa đơn chiếc áo vẫn chưa thanh toán ạ. Chủ: [Hạ giọng] Thế thì cứ gọi tôi là ông như trước. Người giúp việc: Vâng, thưa ông.",
-    "source": "Tình huống tự soạn theo tri thức hài kịch, SGK Bài 5, tr. 100; không phải trích Mô-li-e.",
+    "source": "Văn Uyển, tình huống tự biên soạn dựa trên tri thức hài kịch (SGK Ngữ văn 8, Bài 5, tr. 100).",
     "icon": "🎭",
     "qs": []
   },
@@ -449,7 +449,7 @@ const additions={
       "options": [
         "Khẳng định ông ta hút thuốc phiện vì câu thơ nói rõ",
         "Khẳng định ông ta là người duy nhất liêm khiết",
-        "Đặt chi tiết trong mạch châm biếm, không khẳng định hành vi cụ thể mà văn bản không nói",
+        "Lí giải chi tiết trong mạch châm biếm dựa trên căn cứ từ văn bản",
         "Bỏ qua chi tiết vì không liên quan đến bộ máy cai trị"
       ],
       "answer": 2,

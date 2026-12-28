@@ -59,3 +59,65 @@ body{background:radial-gradient(ellipse at 12% 12%,#e9efe2 0,transparent 38%),ra
 
 .compact-group{margin:12px 0}.compact-lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #d9ded7}.compact-lesson button{flex-shrink:0}.challenge-panel details{margin-top:12px}.wb-savebar details{font-size:.9rem}.wb-savebar details button{margin:6px}.compact-group h3{margin:0 0 10px}
 .journey-extra{margin-top:24px}.journey-skills .quest-card{min-height:112px}.journey-selected{outline:2px solid #305d4c;outline-offset:2px}#library,#journey-content{scroll-margin-top:145px}.journey-extra summary{cursor:pointer}.journey-skills .quest-foot{margin-top:auto}
+
+.question-focus,.reading-focus{color:#28523f;font-weight:750;text-decoration:underline;text-underline-offset:3px}.reading-focus{background:#e4eee4;padding:0;border-radius:2px}
+
+/* v14.7 preview — editorial visual refresh; existing study logic unchanged. */
+:root{--ink:#203c39;--muted:#596e69;--green:#205c57;--paper:#f7f3eb;--cream:#ece8de;--line:#d8ded6;--accent:#98543c;--shadow:0 12px 32px #203c3910}
+body{background:var(--paper)}
+header{background:#fffdf7;border-bottom:1px solid #d8ded6}
+.nav{gap:16px;padding-block:15px}
+.brand{color:#203c39;letter-spacing:-.6px}
+.brand small{letter-spacing:1.15px}
+.seal{background:#205c57;border-radius:12px;padding:8px 10px}
+.nav nav{gap:4px}
+.nav nav button{border-radius:9px;font-size:.91rem}
+.nav nav button.nav-active{background:#e4eee8;border-bottom:0!important;color:#205c57}
+.primary{background:#205c57;border-color:#205c57;box-shadow:none;border-radius:12px}
+.primary:hover{background:#174741}
+.outline,.chip{border-radius:12px;border-color:#d0dbd1;background:#fffdf8}
+.chip.active{box-shadow:none}
+.hero{min-height:350px;border-radius:24px;padding:clamp(24px,5vw,56px);background-color:#d7e3d7;box-shadow:none;border:1px solid #d0dbd1}
+.hero:before{background:linear-gradient(90deg,#f2e8d7 0%,#f2e8d7f2 38%,#f2e8d74d 72%,transparent 100%)}
+.hero h1{font-weight:600;letter-spacing:-.055em;color:#203c39}
+.hero p{color:#425b53}
+.eyebrow{letter-spacing:1.4px;color:#205c57}
+.stats{gap:12px}
+.stat{border:1px solid #d0dbd1;border-radius:16px;box-shadow:none;background:#e6efe4}
+.stat:nth-child(2){background:#f4e1d6;border-color:#e1c9bb}
+.stat:nth-child(3){background:#f7e7b7;border-color:#e5d19c}
+.stat strong{color:#203c39;letter-spacing:-1px}
+.quest-grid{gap:16px}
+.quest-card,.quest-card:nth-child(3n+2){background:#e6efe4;border:1px solid #c8d9c8;box-shadow:none;border-radius:20px;min-height:205px}
+.quest-card:nth-child(3n+2){background:#f4e1d6;border-color:#e1c9bb}
+.quest-card:nth-child(3n){background:#dce9f2;border-color:#c5d7e4}
+.quest-card:nth-child(4n){background:#f7e7b7;border-color:#e5d19c}
+.quest-card:hover{transform:translateY(-3px);box-shadow:0 8px 18px #203c3915}
+.quest-card.journey-selected{outline:2px solid #205c57;outline-offset:2px}
+.quest-icon{background:#205c57;border-radius:12px;box-shadow:none}
+.quest-card:nth-child(3n+2) .quest-icon{background:#98543c}
+.quest-card:nth-child(3n) .quest-icon{background:#365d78}
+.quest-card:nth-child(4n) .quest-icon{background:#795b1d}
+.quest-foot{color:#205c57}
+.lesson-top{background:linear-gradient(135deg,#e2eee6,#f4e6d8)}
+body.vu-locked header .nav[inert]{opacity:1}
+body.vu-locked .vu-page>h1{text-align:center;margin:22px 0 20px;letter-spacing:-.045em}
+.vu-auth{max-width:960px;border:none;border-radius:24px;background:#fffdf8;box-shadow:0 16px 48px #203c3914}
+.vu-auth-art{background:linear-gradient(0deg,#153e3be8,#153e3b0a),url('hero.png') center/cover;min-height:470px;padding:38px}
+.vu-auth-art .seal{background:#f7e7b7;color:#203c39}
+.vu-auth-art h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.06em;line-height:1.1}
+.vu-auth-main{padding:clamp(24px,4vw,42px)}
+.vu-auth-main .vu-form{gap:15px;margin-top:8px}
+.vu-auth-main .vu-form input,.vu-auth-main .vu-form select{border:1px solid #bdcec5;border-radius:12px;padding:12px 14px;background:#fff}
+.vu-auth-main>.outline{width:100%;margin-top:8px}
+.vu-auth-main .primary{min-height:48px}
+@media(max-width:720px){
+ .hero{min-height:300px;padding:26px}
+ .hero:before{background:linear-gradient(90deg,#f2e8d7fa,#f2e8d7d9 60%,#f2e8d74d)}
+ .vu-auth{grid-template-columns:1fr}
+ .vu-auth-art{min-height:190px;padding:24px}
+ .vu-auth-main{padding:24px}
+ .stat{padding:12px 10px}
+ .stat strong{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.quest-card,.stat,.lesson,.tool,.exam-card,.wb-card,.progress span{transition:none}}

@@ -382,3 +382,26 @@ header{background:#fffaf0;box-shadow:0 4px 16px #27372912}
 .vu-knowledge-card summary{font-weight:700;cursor:pointer;color:#184e45}
 .vu-knowledge-card p{margin:10px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:650px){.vu-knowledge-grid{grid-template-columns:1fr}}
+
+/* V14.8.1 · Official Văn Uyển Visual Assets V1. Decorative artwork, no data dependencies. */
+body{background:#f6f1e7 url("assets/images/decorations/E04-nen-giay.webp") center top/cover fixed}
+.vu-catalog .vu-catalog-hero{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);background:#fbf7e9;color:#203b35;border-color:#d6c9a7;box-shadow:0 6px 0 #c9b99b,0 16px 36px #253d3021}
+.vu-hero-copy .eyebrow{color:#95643b}.vu-hero-copy h1{color:#214b3d}.vu-hero-copy p{color:#536358}
+.vu-hero-art{background:none;min-height:0;display:grid;place-items:center;align-self:stretch;overflow:hidden}
+.vu-hero-art:before{display:none}.vu-hero-image{display:block;width:100%;height:100%;max-height:390px;object-fit:contain;object-position:center}
+.vu-main-action{background:#225548;color:#fff9e9;border-color:#225548;box-shadow:0 4px 0 #163a2f}.vu-main-action:hover{box-shadow:0 6px 0 #163a2f}
+.vu-auth-art{background:linear-gradient(0deg,#153e3bf5 0%,#153e3b00 85%),url("assets/images/hero/A01-van-uyen.webp") center/cover}
+.hero{background-image:url("assets/images/hero/A04-van-du-ky.webp");background-position:right center;background-size:cover}
+.vu-lesson-art{display:block;grid-column:1/-1;width:100%;height:120px;object-fit:cover;border-radius:11px;border:1px solid #fff8e4;box-shadow:0 2px 8px #203b3515}
+.vu-lesson-card:has(.vu-lesson-art){grid-template-rows:auto auto 1fr auto}
+.vu-unit-art{width:75px;height:66px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.vu-unit-card>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.vu-visual-title{background:#f8f1e2;border:1px solid #ded3bc;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;min-height:84px;overflow:hidden;padding-left:18px;gap:12px}
+.vu-visual-title h3,.vu-knowledge-section .vu-visual-title h3{margin:0;font-size:1.32rem}.vu-title-art{width:150px;height:88px;object-fit:cover;display:block}
+.vu-image-quest{overflow:hidden;position:relative;padding-top:0!important}
+.vu-quest-art{display:block;width:calc(100% + 40px);height:142px;object-fit:cover;margin:0 -20px 14px}
+.vu-image-quest .quest-icon{position:relative;margin-top:-34px;box-shadow:0 2px 5px #203b3528}
+.vu-library-banner,.vu-exam-banner{padding:clamp(20px,3vw,36px);padding-right:43%;min-height:230px;border:1px solid #d8cbb0;border-radius:22px;background-color:#f9f3e7;background-image:linear-gradient(90deg,#f9f3e7 0%,#f9f3e7 48%,#f9f3e700 70%),url("assets/images/hero/A03-thu-cac.webp");background-position:center,right center;background-size:100% 100%,52% 100%;background-repeat:no-repeat;box-shadow:0 4px 0 #e0d2b8}
+.vu-exam-banner{background-image:linear-gradient(90deg,#f9f3e7 0%,#f9f3e7 48%,#f9f3e700 70%),url("assets/images/sections/B06-thi-luyen.webp")}
+@media(max-width:900px){.vu-lesson-art{height:110px}.vu-library-banner,.vu-exam-banner{background-size:100% 100%,52% 100%;padding-right:40%}}
+@media(max-width:620px){body{background-attachment:scroll}.vu-catalog .vu-catalog-hero{grid-template-columns:1fr}.vu-hero-copy{padding:24px 24px 10px}.vu-hero-art{min-height:0}.vu-hero-image{height:auto;max-height:235px}.vu-lesson-art{height:140px}.vu-title-art{width:105px;height:78px}.vu-unit-art{width:62px;height:58px}.vu-library-banner,.vu-exam-banner{padding:22px 20px 190px;min-height:0;background-image:linear-gradient(180deg,#f9f3e7 0%,#f9f3e7 67%,#f9f3e700 85%),url("assets/images/hero/A03-thu-cac.webp");background-size:100% 100%,100% 185px;background-position:center,center bottom}.vu-exam-banner{background-image:linear-gradient(180deg,#f9f3e7 0%,#f9f3e7 67%,#f9f3e700 85%),url("assets/images/sections/B06-thi-luyen.webp")}}
